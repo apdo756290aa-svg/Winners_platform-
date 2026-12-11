@@ -932,8 +932,36 @@
         جميع الحقوق محفوظة © MA - منصة الفائز التعليمية 2026
     </footer>
 
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
     <script>
         const FIREBASE_URL = "https://apdowebsite-99ed7-default-rtdb.europe-west1.firebasedatabase.app";
+
+        // Firebase Auth wiring (added by the security fix)
+        const firebaseConfig = {
+            apiKey: "AIzaSyBWD9NM21xiqb_PyIcIID-IPPeE_fli0EM",
+            authDomain: "apdowebsite-99ed7.firebaseapp.com",
+            databaseURL: FIREBASE_URL,
+            projectId: "apdowebsite-99ed7"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const faizAuth = firebase.auth();
+
+        async function fbAuthSuffix() {
+            const u = faizAuth.currentUser;
+            if (!u) return '';
+            const tok = await u.getIdToken();
+            return '?auth=' + encodeURIComponent(tok);
+        }
+        function fbUid() {
+            return faizAuth.currentUser ? faizAuth.currentUser.uid : null;
+        }
+        function showAuthScreen() {
+            studentSession = null;
+            document.querySelectorAll('.page').forEach(function (p) { p.classList.remove('active'); });
+            document.getElementById('authPage').classList.add('active');
+            document.getElementById('openMenuBtn').style.display = 'none';
+        }
 
         const fullProgBank = {
             1: [
@@ -969,16 +997,16 @@
         let pendingQuizMode = '';
 
         window.onload = function() {
-            const saved = localStorage.getItem('faiz_student_session');
-            if (saved) {
-                studentSession = JSON.parse(saved);
-                verifyAndFetchCloudData();
-            } else {
-                document.getElementById('authPage').classList.add('active');
-                document.getElementById('openMenuBtn').style.display = 'none';
-            }
             updateSelectedQCount('prog');
             updateSelectedQCount('fin');
+            faizAuth.onAuthStateChanged(function (user) {
+                if (user) {
+                    verifyAndFetchCloudData();
+                } else {
+                    localStorage.removeItem('faiz_student_session');
+                    showAuthScreen();
+                }
+            });
         };
 
         function switchAuthMode(mode) {
@@ -1075,32 +1103,21 @@
             const password = document.getElementById('regPassword').value;
             const studentClass = document.getElementById('regClass').value;
             const parentPhone = document.getElementById('regPhone').value.trim();
-
-            const safeKey = email.replace(/[.#$[\]]/g, "_");
+            document.getElementById('regEmailErr').style.display = 'none';
             try {
-                const checkRes = await fetch(`${FIREBASE_URL}/users/${safeKey}.json`);
-                const existing = await checkRes.json();
-                if (existing) {
-                    document.getElementById('regEmailErr').style.display = 'block';
-                    return;
-                }
-                document.getElementById('regEmailErr').style.display = 'none';
-
+                const cred = await faizAuth.createUserWithEmailAndPassword(email, password);
                 const newUser = {
                     name: name,
                     email: email,
-                    password: password,
                     studentClass: studentClass,
                     parentPhone: parentPhone,
                     scores: []
                 };
-
-                const res = await fetch(`${FIREBASE_URL}/users/${safeKey}.json`, {
+                const res = await fetch(`${FIREBASE_URL}/users/${cred.user.uid}.json${await fbAuthSuffix()}`, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(newUser)
                 });
-
                 if (res.ok) {
                     studentSession = newUser;
                     localStorage.setItem('faiz_student_session', JSON.stringify(studentSession));
@@ -1109,7 +1126,15 @@
                     alert("تعذر حفظ الحساب في السيرفر، حاول مرة أخرى.");
                 }
             } catch (err) {
-                alert("حدث خطأ في الاتصال بالبوابة السحابية.");
+                if (err && err.code === 'auth/email-already-in-use') {
+                    document.getElementById('regEmailErr').style.display = 'block';
+                } else if (err && err.code === 'auth/weak-password') {
+                    alert("كلمة السر ضعيفة: لازم 6 أحرف على الأقل.");
+                } else if (err && err.code === 'auth/invalid-email') {
+                    alert("البريد الإلكتروني غير صحيح.");
+                } else {
+                    alert("حدث خطأ في الاتصال بالبوابة السحابية.");
+                }
             }
         }
 
@@ -1117,29 +1142,30 @@
             e.preventDefault();
             const email = document.getElementById('loginEmail').value.trim().toLowerCase();
             const password = document.getElementById('loginPassword').value;
-
-            const safeKey = email.replace(/[.#$[\]]/g, "_");
+            document.getElementById('loginErr').style.display = 'none';
             try {
-                const res = await fetch(`${FIREBASE_URL}/users/${safeKey}.json`);
+                const cred = await faizAuth.signInWithEmailAndPassword(email, password);
+                const res = await fetch(`${FIREBASE_URL}/users/${cred.user.uid}.json${await fbAuthSuffix()}`);
                 const user = await res.json();
-                if (!user || user.password !== password) {
+                if (!user) {
+                    document.getElementById('loginErr').innerText = 'الحساب موجود لكن بياناته غير مكتملة، كلم الدعم الفني.';
                     document.getElementById('loginErr').style.display = 'block';
                     return;
                 }
-                document.getElementById('loginErr').style.display = 'none';
-
                 studentSession = user;
                 localStorage.setItem('faiz_student_session', JSON.stringify(studentSession));
                 showMainDashboard();
             } catch (err) {
-                alert("تعذر الاتصال بقاعدة بيانات السيرفر.");
+                document.getElementById('loginErr').innerText = 'البريد الإلكتروني أو كلمة السر غير صحيحة!';
+                document.getElementById('loginErr').style.display = 'block';
             }
         }
 
         async function verifyAndFetchCloudData() {
-            const safeKey = studentSession.email.replace(/[.#$[\]]/g, "_");
+            const uid = fbUid();
+            if (!uid) { showAuthScreen(); return; }
             try {
-                const res = await fetch(`${FIREBASE_URL}/users/${safeKey}.json`);
+                const res = await fetch(`${FIREBASE_URL}/users/${uid}.json${await fbAuthSuffix()}`);
                 const cloudUser = await res.json();
                 if (cloudUser) {
                     studentSession = cloudUser;
@@ -1149,16 +1175,19 @@
             } catch (err) {
                 document.getElementById('syncStatusIndicator').innerHTML = `<i class="fa-solid fa-triangle-exclamation" style="color:#f59e0b;"></i> متصل محلياً (تعذر الاتصال بالسيرفر)`;
             }
+            if (!studentSession) {
+                const saved = localStorage.getItem('faiz_student_session');
+                studentSession = saved ? JSON.parse(saved) : { name: '', email: '', studentClass: '', parentPhone: '', scores: [] };
+            }
             showMainDashboard();
         }
 
         async function saveResultsToCloud(newScoreEntry) {
             if (!studentSession.scores) studentSession.scores = [];
             studentSession.scores.push(newScoreEntry);
-
-            const safeKey = studentSession.email.replace(/[.#$[\]]/g, "_");
+            const uid = fbUid();
             try {
-                const res = await fetch(`${FIREBASE_URL}/users/${safeKey}.json`, {
+                const res = await fetch(`${FIREBASE_URL}/users/${uid}.json${await fbAuthSuffix()}`, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(studentSession)
@@ -1190,7 +1219,11 @@
 
         function logout() {
             localStorage.removeItem('faiz_student_session');
-            location.reload();
+            if (typeof faizAuth !== 'undefined' && faizAuth) {
+                faizAuth.signOut().then(function () { location.reload(); }).catch(function () { location.reload(); });
+            } else {
+                location.reload();
+            }
         }
 
         function switchPage(pageId) {
