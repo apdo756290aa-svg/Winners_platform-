@@ -186,10 +186,13 @@
   /* ==================== 7) الإجراءات ==================== */
   function loadStudents() {
     hideNotice();
-    return db.get('/users').then(function (data) {
-      STATE.students = Object.keys(data || {}).map(function (uid) {
+    return Promise.all([db.get('/users'), db.get('/vip').catch(function () { return {}; })]).then(function (res) {
+      var data = res[0] || {};
+      var vip = res[1] || {};
+      STATE.students = Object.keys(data).map(function (uid) {
         var s = data[uid] || {};
         s.uid = uid;
+        s.isVip = vip[uid] === true;
         return s;
       }).sort(function (a, b) { return String(a.name || '').localeCompare(String(b.name || ''), 'ar'); });
       renderStats();
@@ -211,7 +214,7 @@
     var s = STATE.students.filter(function (x) { return x.uid === uid; })[0];
     if (!s) return;
     var next = !(s.isVip === true);
-    db.put('/users/' + uid + '/isVip', next).then(function () {
+    db.put('/vip/' + uid, next).then(function () {
       s.isVip = next;
       renderStats();
       renderList();
@@ -219,7 +222,7 @@
       showNotice('تم ' + (next ? 'تفعيل' : 'إلغاء') + ' VIP لـ ' + esc(s.name || 'الطالب') + '.', 'ok');
     }).catch(function (e) {
       showNotice(e.message === 'PERMISSION'
-        ? 'مفيش صلاحية كتابة على isVip. القواعد لازم تسمح للأدمن بالكتابة على users/{uid}/isVip.'
+        ? 'مفيش صلاحية كتابة على vip/{uid}. القواعد لازم تسمح للأدمن بالكتابة على العقدة vip.'
         : 'تعذر الحفظ: ' + esc(e.message), 'err');
     });
   }
