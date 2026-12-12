@@ -1,0 +1,42 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "users": {
+      ".read": "auth != null && auth.token.email === 'apdowebsite@gmail.com'",
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.token.email === 'apdowebsite@gmail.com')",
+        ".write": "auth != null && (auth.uid === $uid || auth.token.email === 'apdowebsite@gmail.com')"
+      }
+    },
+
+    "vip": {
+      ".read": "auth != null && auth.token.email === 'apdowebsite@gmail.com'",
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.token.email === 'apdowebsite@gmail.com')",
+        ".write": "auth != null && auth.token.email === 'apdowebsite@gmail.com'"
+      }
+    },
+
+    "vipQuestions": {
+      ".read": "auth != null && (auth.token.email === 'apdowebsite@gmail.com' || root.child('vip').child(auth.uid).val() === true)",
+      ".write": "auth != null && auth.token.email === 'apdowebsite@gmail.com'"
+    },
+
+    "bank": {
+      ".read": "auth != null",
+      ".write": "auth != null && auth.token.email === 'apdowebsite@gmail.com'"
+    },
+
+    "content": {
+      ".read": "auth != null",
+      ".write": "auth != null && auth.token.email === 'apdowebsite@gmail.com'"
+    },
+
+    "settings": {
+      ".read": "auth != null",
+      ".write": "auth != null && auth.token.email === 'apdowebsite@gmail.com'"
+    }
+  }
+}
