@@ -557,6 +557,10 @@
                 <span><i class="fa-solid fa-coins" style="margin-left: 10px;"></i> كتاب الثقافة المالية (مفصل مطول)</span>
                 <i class="fa-solid fa-chevron-left" style="font-size: 0.8rem; color: var(--accent-cyan);"></i>
             </button>
+            <button class="menu-item-btn" onclick="navigateTo('studyHomePage')">
+                <span><i class="fa-solid fa-book-open" style="margin-left: 10px;"></i> قسم الدراسة (كتاب المصدر)</span>
+                <i class="fa-solid fa-chevron-left" style="font-size: 0.8rem; color: var(--accent-cyan);"></i>
+            </button>
             <button class="menu-item-btn" onclick="navigateTo('financeQuizSelectPage')">
                 <span><i class="fa-solid fa-pen-to-square" style="margin-left: 10px;"></i> اختبارات الثقافة المالية</span>
                 <i class="fa-solid fa-chevron-left" style="font-size: 0.8rem; color: var(--accent-cyan);"></i>
@@ -866,6 +870,38 @@
         </div>
 
         <!-- سياسة الخصوصية -->
+        <div id="studyHomePage" class="page">
+            <div class="section-header" style="margin-bottom: 20px;">
+                <h2 style="color: var(--accent-cyan); margin-bottom: 8px;">قسم الدراسة — كتاب المصدر</h2>
+                <p style="color: var(--text-sub); font-size: 0.92rem;">تلخيص كل درس، ومصطلحاته، واختبار عليه. نتيجتك وأفضل درجة لك بتتحفظ في حسابك.</p>
+            </div>
+            <div id="studyUnitsContainer"></div>
+            <div id="studySummaryBox" style="margin-top: 25px;"></div>
+        </div>
+
+        <div id="studyChapterPage" class="page">
+            <button class="btn-action" style="width: auto; padding: 8px 16px; margin-bottom: 18px;" onclick="navigateTo('studyHomePage')">
+                <i class="fa-solid fa-arrow-right"></i> رجوع للدروس
+            </button>
+            <h3 id="studyChapterTitle" style="color: var(--accent-cyan); margin-bottom: 6px;"></h3>
+            <p id="studyChapterMeta" style="color: var(--text-sub); font-size: 0.85rem; margin-bottom: 18px;"></p>
+            <div id="studyChapterBody"></div>
+            <button class="btn-action" id="studyStartQuizBtn" style="margin-top: 20px;">
+                <i class="fa-solid fa-pen-to-square"></i> ابدأ اختبار الدرس
+            </button>
+        </div>
+
+        <div id="studyQuizPage" class="page">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px;">
+                <h3 id="studyQuizTitle" style="color: var(--accent-cyan);"></h3>
+                <span id="studyQuizProgress" style="color: var(--text-sub); font-size: 0.85rem;"></span>
+            </div>
+            <div id="studyQuizQuestions"></div>
+            <button id="studyQuizFinishBtn" class="btn-action" style="margin-top: 15px;" onclick="finishStudyQuiz()">إنهاء الاختبار وحفظ النتيجة</button>
+            <div id="studyQuizResult" style="display: none; margin-top: 20px;"></div>
+            <button id="studyQuizBackBtn" class="btn-action" style="display: none; width: auto; padding: 8px 16px; margin-top: 15px;" onclick="navigateTo('studyHomePage')">رجوع للدروس</button>
+        </div>
+
         <div id="privacyPage" class="page">
             <div class="glass-card">
                 <h2 style="color: var(--accent-cyan); margin-bottom: 15px;"><i class="fa-solid fa-shield-halved"></i> سياسة الخصوصية وشروط الاستخدام</h2>
@@ -932,6 +968,7 @@
         جميع الحقوق محفوظة © MA - منصة الفائز التعليمية 2026
     </footer>
 
+    <script src="study-data.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
     <script>
@@ -1490,6 +1527,212 @@
 
             const url = `https://wa.me/${targetNumber}?text=${encodeURIComponent(whatsappMessage)}`;
             window.open(url, '_blank');
+        }
+
+        /* ================= قسم الدراسة (كتاب المصدر) ================= */
+        let studyQuizQuestions = [];
+        let studyAnswers = {};
+        let studyChapterId = null;
+
+        function studyStore() {
+            if (!studentSession) return { chapters: {} };
+            if (!studentSession.study) studentSession.study = { chapters: {} };
+            if (!studentSession.study.chapters) studentSession.study.chapters = {};
+            return studentSession.study;
+        }
+
+        function studyChapterById(id) {
+            if (typeof STUDY_DATA === 'undefined') return null;
+            return STUDY_DATA.chapters.find(function (c) { return c.id === id; }) || null;
+        }
+
+        function renderStudyHome() {
+            var wrap = document.getElementById('studyUnitsContainer');
+            if (!wrap) return;
+            if (typeof STUDY_DATA === 'undefined') {
+                wrap.innerHTML = '<p style="color: var(--wrong-clr);">ملف المحتوى لم يتم تحميله.</p>';
+                return;
+            }
+            var store = studyStore();
+            var html = '';
+            STUDY_DATA.units.forEach(function (u) {
+                html += '<h3 style="color: var(--accent-cyan); margin: 22px 0 12px;">الوحدة ' + u.id + ': ' + u.title + '</h3>';
+                STUDY_DATA.chapters.filter(function (c) { return c.unit === u.id; }).forEach(function (c) {
+                    var p = store.chapters[c.id];
+                    var badge = p
+                        ? '<span style="background: rgba(34,197,94,0.15); color: var(--correct-clr); padding: 3px 8px; border-radius: 6px; font-size: 0.78rem;">أفضل نتيجة: ' + p.best + '%</span>'
+                        : '<span style="background: rgba(148,163,184,0.15); color: var(--text-sub); padding: 3px 8px; border-radius: 6px; font-size: 0.78rem;">لم تبدأ بعد</span>';
+                    html += '<div class="unit-card" style="margin-bottom: 10px; cursor: pointer;" onclick="openStudyChapter(\'' + c.id + '\')">' +
+                        '<h4>' + c.title + '</h4>' +
+                        '<p style="font-size: 0.85rem; color: var(--text-sub); margin-top: 6px;">' + c.mcq.length + ' سؤال اختيار من متعدد + ' + c.short.length + ' سؤال مقالي ' + badge + '</p>' +
+                        '</div>';
+                });
+            });
+            wrap.innerHTML = html;
+
+            var done = Object.keys(store.chapters).length;
+            var total = STUDY_DATA.chapters.length;
+            var box = document.getElementById('studySummaryBox');
+            if (box) {
+                box.innerHTML = '<div style="background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.3); border-radius: 12px; padding: 16px;">' +
+                    '<strong style="color: var(--accent-cyan);">تقدمك:</strong> أنهيت اختبار ' + done + ' من ' + total + ' دروس.' +
+                    (store.lastChapter ? ' آخر درس فتحته: ' + (studyChapterById(store.lastChapter) ? studyChapterById(store.lastChapter).title : '') : '') +
+                    '</div>';
+            }
+        }
+
+        function openStudyChapter(id) {
+            var c = studyChapterById(id);
+            if (!c) return;
+            studyChapterId = id;
+            document.getElementById('studyChapterTitle').innerText = c.title;
+            document.getElementById('studyChapterMeta').innerText = 'الوحدة ' + c.unit + ' — صفحات الكتاب: ' + c.pages + ' — ' + c.mcq.length + ' سؤال اختيار + ' + c.short.length + ' سؤال مقالي';
+            var body = '';
+            body += '<div style="line-height: 1.9; font-size: 0.98rem;">';
+            c.summary.forEach(function (p) {
+                body += '<p style="margin-bottom: 12px; color: #e2e8f0;">' + p + '</p>';
+            });
+            body += '</div>';
+            body += '<h4 style="color: var(--accent-cyan); margin: 20px 0 10px;">المصطلحات والمفاهيم</h4>';
+            body += '<div style="display: grid; gap: 10px;">';
+            c.terms.forEach(function (t) {
+                body += '<div style="background: rgba(15,23,42,0.6); border: 1px solid rgba(56,189,248,0.2); border-radius: 10px; padding: 12px;">' +
+                    '<strong style="color: var(--accent-cyan);">' + t.term + ':</strong> <span style="color: #cbd5e1;">' + t.def + '</span></div>';
+            });
+            body += '</div>';
+            document.getElementById('studyChapterBody').innerHTML = body;
+            document.getElementById('studyStartQuizBtn').onclick = function () { startStudyQuiz(id); };
+            switchPage('studyChapterPage');
+            studyStore().lastChapter = id;
+            saveStudyRecord();
+        }
+
+        function startStudyQuiz(id) {
+            var c = studyChapterById(id);
+            if (!c || !c.mcq.length) return;
+            studyChapterId = id;
+            studyAnswers = {};
+            studyQuizQuestions = JSON.parse(JSON.stringify(c.mcq));
+            studyQuizQuestions = shuffleArray(studyQuizQuestions);
+            document.getElementById('studyQuizTitle').innerText = 'اختبار: ' + c.title;
+            document.getElementById('studyQuizResult').style.display = 'none';
+            document.getElementById('studyQuizResult').innerHTML = '';
+            document.getElementById('studyQuizBackBtn').style.display = 'none';
+            document.getElementById('studyQuizFinishBtn').style.display = 'block';
+
+            var container = document.getElementById('studyQuizQuestions');
+            var html = '';
+            studyQuizQuestions.forEach(function (q, qIdx) {
+                var opts = q.options.map(function (text, i) { return { text: text, originalIndex: i }; });
+                opts = shuffleArray(opts);
+                q.shuffledOptions = opts;
+                q.shuffledAnswer = opts.findIndex(function (o) { return o.originalIndex === q.answer; });
+                html += '<div class="q-card" id="sq-' + qIdx + '">' +
+                    '<div style="font-weight: bold; margin-bottom: 12px; font-size: 1.02rem;">س' + (qIdx + 1) + ': ' + q.question + '</div>' +
+                    '<div>' + opts.map(function (o, i) {
+                        return '<button class="opt-btn" id="sqopt-' + qIdx + '-' + i + '" onclick="studySelect(' + qIdx + ',' + i + ')">' + o.text + '</button>';
+                    }).join('') + '</div>' +
+                    '<div class="explain-box" id="sqexp-' + qIdx + '"><strong>التعليل:</strong> ' + q.explanation + '</div>' +
+                    '</div>';
+            });
+            container.innerHTML = html;
+            updateStudyProgress();
+            switchPage('studyQuizPage');
+        }
+
+        function studySelect(qIdx, optIdx) {
+            studyAnswers[qIdx] = optIdx;
+            var card = document.getElementById('sq-' + qIdx);
+            card.querySelectorAll('.opt-btn').forEach(function (b) { b.classList.remove('selected'); });
+            document.getElementById('sqopt-' + qIdx + '-' + optIdx).classList.add('selected');
+            updateStudyProgress();
+        }
+
+        function updateStudyProgress() {
+            var el = document.getElementById('studyQuizProgress');
+            if (el) el.innerText = 'أجبت على ' + Object.keys(studyAnswers).length + ' من ' + studyQuizQuestions.length;
+        }
+
+        function finishStudyQuiz() {
+            var total = studyQuizQuestions.length;
+            var answered = Object.keys(studyAnswers).length;
+            if (answered < total) {
+                if (!confirm('لسه فيه ' + (total - answered) + ' سؤال ما جاوبتش عليهم. تحب تكمّل وتنهي الاختبار وتحفظ النتيجة؟')) return;
+            }
+            var score = 0;
+            studyQuizQuestions.forEach(function (q, qIdx) {
+                var exp = document.getElementById('sqexp-' + qIdx);
+                if (exp) exp.style.display = 'block';
+                var sel = studyAnswers[qIdx];
+                var card = document.getElementById('sq-' + qIdx);
+                var btns = card.querySelectorAll('.opt-btn');
+                if (sel === q.shuffledAnswer) score++;
+                btns.forEach(function (btn, i) {
+                    btn.disabled = true;
+                    if (i === q.shuffledAnswer) btn.classList.add('correct');
+                    if (sel === i && sel !== q.shuffledAnswer) btn.classList.add('wrong');
+                });
+            });
+            document.getElementById('studyQuizFinishBtn').style.display = 'none';
+            document.getElementById('studyQuizBackBtn').style.display = 'block';
+            var percent = total ? Math.round((score / total) * 100) : 0;
+            var res = document.getElementById('studyQuizResult');
+            res.style.display = 'block';
+            res.innerHTML = '<div style="background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.35); border-radius: 12px; padding: 16px; font-size: 1.05rem;">' +
+                '<strong style="color: var(--accent-cyan);">نتيجتك: ' + score + ' من ' + total + ' (' + percent + '%)</strong>' +
+                '<p style="color: var(--text-sub); font-size: 0.9rem; margin-top: 8px;">اتحفظت في حسابك. راجع التعليل تحت كل سؤال، وأعد الاختبار لو حبيت تحسّن أفضل نتيجة.</p></div>';
+            saveStudyResult(studyChapterId, score, total, percent);
+        }
+
+        async function saveStudyResult(chapterId, score, total, percent) {
+            var store = studyStore();
+            var prev = store.chapters[chapterId] || { attempts: 0, best: 0 };
+            var c = studyChapterById(chapterId);
+            store.chapters[chapterId] = {
+                attempts: (prev.attempts || 0) + 1,
+                best: Math.max(prev.best || 0, percent),
+                last: percent,
+                score: score,
+                total: total,
+                updated: new Date().toISOString()
+            };
+            store.lastChapter = chapterId;
+            if (!studentSession.scores) studentSession.scores = [];
+            studentSession.scores.push({
+                quizName: 'كتاب المصدر — ' + (c ? c.title : ''),
+                isPaid: false,
+                score: score,
+                total: total,
+                percent: percent,
+                date: new Date().toLocaleDateString('ar-EG') + ' ' + new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })
+            });
+            await saveStudyRecord();
+            if (typeof renderScoreHistory === 'function') renderScoreHistory();
+        }
+
+        async function saveStudyRecord() {
+            if (!studentSession) return;
+            localStorage.setItem('faiz_student_session', JSON.stringify(studentSession));
+            var uid = fbUid();
+            if (!uid) return;
+            try {
+                var suffix = await fbAuthSuffix();
+                var cur = await fetch(FIREBASE_URL + '/users/' + uid + '.json' + suffix).then(function (r) { return r.json(); });
+                var rec = Object.assign({}, cur || {}, {
+                    study: studentSession.study,
+                    scores: studentSession.scores || []
+                });
+                var res = await fetch(FIREBASE_URL + '/users/' + uid + '.json' + suffix, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(rec)
+                });
+                var ind = document.getElementById('syncStatusIndicator');
+                if (ind && res.ok) ind.innerHTML = '<i class="fa-solid fa-cloud-check" style="color:var(--correct-clr);"></i> تم حفظ تقدم الدراسة في السحابة';
+            } catch (e) {
+                var ind2 = document.getElementById('syncStatusIndicator');
+                if (ind2) ind2.innerHTML = '<i class="fa-solid fa-triangle-exclamation" style="color:var(--wrong-clr);"></i> تعذر حفظ تقدم الدراسة بالسيرفر';
+            }
         }
     </script>
 </body>
