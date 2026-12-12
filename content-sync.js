@@ -1,0 +1,180 @@
+/* ربط الموقع بلوحة الإدارة
+   ------------------------------------------------------------------
+   الملف ده بيقرأ المحتوى اللي بيتعدل من لوحة الإدارة (admin.html) وبيطبقه
+   على الصفحة. لو النودز فاضية (يعني الأدمن لسه ما عدّلش حاجة) الملف مبيعملش
+   أي تغيير خالص، والموقع بيفضل زي ما هو بالحرف.
+
+   اللي بيتم ربطه:
+   - /content/history : وحدات ودروس التاريخ (إضافة/تعديل/حذف/إخفاء)
+   - /bank            : أسئلة إضافية للبرمجة والمالية (بتتضاف لبنك الأسئلة)
+   - /settings/announcement : إعلان أعلى الموقع
+*/
+(function () {
+  'use strict';
+
+  var DB = 'https://apdowebsite-99ed7-default-rtdb.europe-west1.firebasedatabase.app';
+
+  function authReady() {
+    return new Promise(function (resolve) {
+      try {
+        if (typeof firebase === 'undefined' || !firebase.auth) { resolve(null); return; }
+        var a = firebase.auth();
+        if (a.currentUser) { resolve(a.currentUser); return; }
+        var done = false;
+        a.onAuthStateChanged(function (u) { if (done) return; done = true; resolve(u || null); });
+        setTimeout(function () { if (!done) { done = true; resolve(a.currentUser || null); } }, 6000);
+      } catch (e) { resolve(null); }
+    });
+  }
+
+  function get(user, path) {
+    return user.getIdToken().then(function (t) {
+      return fetch(DB + path + '.json?auth=' + encodeURIComponent(t), { cache: 'no-store' });
+    }).then(function (r) {
+      if (!r.ok) return null;
+      return r.json();
+    }).catch(function () { return null; });
+  }
+
+  /* ---------- 1) دروس التاريخ ---------- */
+  function applyHistory(user) {
+    if (typeof STUDY_DATA === 'undefined' || !STUDY_DATA.chapters) return Promise.resolve();
+    return Promise.all([
+      get(user, '/content/history/units'),
+      get(user, '/content/history/chapters'),
+      get(user, '/content/history/deleted'),
+      get(user, '/content/history/deletedUnits')
+    ]).then(function (res) {
+      var unitsO = res[0] || {};
+      var chapO = res[1] || {};
+      var delC = res[2] || {};
+      var delU = res[3] || {};
+      if (!Object.keys(unitsO).length && !Object.keys(chapO).length && !Object.keys(delC).length && !Object.keys(delU).length) return;
+
+      var units = (STUDY_DATA.units || []).filter(function (u) { return !delU[String(u.id)]; });
+      var knownUnits = {};
+      units.forEach(function (u) {
+        knownUnits[String(u.id)] = true;
+        var o = unitsO[String(u.id)];
+        if (o && o.title) u.title = o.title;
+        if (o && o.order != null) u.order = o.order;
+      });
+      Object.keys(unitsO).forEach(function (id) {
+        if (knownUnits[id] || delU[id]) return;
+        units.push({ id: isNaN(Number(id)) ? id : Number(id), title: unitsO[id].title || ('وحدة ' + id), order: unitsO[id].order });
+      });
+      units.sort(function (a, b) {
+        var ao = (a.order != null ? a.order : a.id), bo = (b.order != null ? b.order : b.id);
+        return Number(ao) - Number(bo);
+      });
+      STUDY_DATA.units = units;
+
+      var chapters = [];
+      var byId = {};
+      (STUDY_DATA.chapters || []).forEach(function (c) {
+        if (delC[c.id]) return;
+        var o = chapO[c.id];
+        var merged = o ? Object.assign({}, c, o) : c;
+        if (merged.hidden) return;
+        byId[c.id] = true;
+        chapters.push(merged);
+      });
+      Object.keys(chapO).forEach(function (id) {
+        if (byId[id] || delC[id]) return;
+        var o = chapO[id] || {};
+        if (o.hidden) return;
+        if (!o.title || !Array.isArray(o.mcq)) return;
+        chapters.push({
+          id: id,
+          unit: o.unit || 1,
+          unitTitle: o.unitTitle || '',
+          title: o.title,
+          pages: o.pages || '',
+          summary: o.summary || [],
+          terms: o.terms || [],
+          mcq: o.mcq || [],
+          short: o.short || []
+        });
+      });
+      STUDY_DATA.chapters = chapters;
+
+      /* إعادة رسم صفحة الدراسة لو هي المفتوحة */
+      try {
+        var page = document.getElementById('studyHomePage');
+        if (page && page.classList.contains('active') && typeof renderStudyHome === 'function') renderStudyHome();
+      } catch (e) {}
+    }).catch(function () {});
+  }
+
+  /* ---------- 2) أسئلة إضافية ---------- */
+  function applyBank(user) {
+    return get(user, '/bank').then(function (data) {
+      if (!data) return;
+      var targets = {};
+      try { if (typeof fullProgBank !== 'undefined') targets.prog = fullProgBank; } catch (e) {}
+      try { if (typeof fullFinanceBank !== 'undefined') targets.fin = fullFinanceBank; } catch (e) {}
+      Object.keys(targets).forEach(function (subject) {
+        var bank = targets[subject];
+        var units = data[subject];
+        if (!bank || !units) return;
+        Object.keys(units).forEach(function (unit) {
+          var items = units[unit];
+          if (!items) return;
+          var list = bank[unit];
+          if (!Array.isArray(list)) { list = []; bank[unit] = list; }
+          Object.keys(items).forEach(function (qid) {
+            var q = items[qid];
+            if (!q || !q.question || !Array.isArray(q.options)) return;
+            var dup = list.some(function (x) { return x.question === q.question; });
+            if (dup) return;
+            list.push({
+              question: q.question,
+              options: q.options,
+              answer: typeof q.answer === 'number' ? q.answer : 0,
+              explanation: q.explanation || ''
+            });
+          });
+        });
+      });
+    }).catch(function () {});
+  }
+
+  /* ---------- 3) إعلان أعلى الموقع ---------- */
+  function applyAnnouncement(user) {
+    return get(user, '/settings/announcement').then(function (a) {
+      if (!a || !a.active || !a.text) return;
+      try {
+        if (sessionStorage.getItem('faiz_ann_dismissed') === a.text) return;
+      } catch (e) {}
+      var bar = document.createElement('div');
+      bar.id = 'siteAnnouncement';
+      bar.style.cssText = 'position:relative;z-index:60;background:linear-gradient(135deg,#16233a,#243550);color:#F2EEE4;' +
+        'border-bottom:1.5px solid #C2A36B;padding:10px 44px 10px 16px;font-size:0.9rem;font-weight:700;text-align:center;' +
+        'font-family:Cairo,sans-serif;line-height:1.7;';
+      bar.textContent = a.text;
+      var x = document.createElement('button');
+      x.type = 'button';
+      x.setAttribute('aria-label', 'إغلاق الإعلان');
+      x.innerHTML = '&times;';
+      x.style.cssText = 'position:absolute;left:12px;top:50%;transform:translateY(-50%);background:transparent;border:0;' +
+        'color:#C2A36B;font-size:1.35rem;cursor:pointer;line-height:1;padding:4px 8px;';
+      x.onclick = function () {
+        try { sessionStorage.setItem('faiz_ann_dismissed', a.text); } catch (e) {}
+        bar.remove();
+      };
+      bar.appendChild(x);
+      document.body.insertBefore(bar, document.body.firstChild);
+    }).catch(function () {});
+  }
+
+  function run() {
+    authReady().then(function (user) {
+      if (!user) return;
+      applyHistory(user);
+      applyBank(user);
+      applyAnnouncement(user);
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();
