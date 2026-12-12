@@ -73,6 +73,14 @@
     document.head.appendChild(l);
   }
 
+  function loadProgTerm2(){
+    if (document.getElementById('prog-term2-js')) return;
+    var s = document.createElement('script');
+    s.id = 'prog-term2-js';
+    s.src = 'prog-term2.js?v=1';
+    document.head.appendChild(s);
+  }
+
   function loadFinance(){
     if (document.getElementById('finance-book-js')) return;
     var s = document.createElement('script');
@@ -81,6 +89,6 @@
     document.head.appendChild(s);
   }
 
-  function run(){ loadTheme(); addExtras(); applyOverrides(); buildPanels(); loadFinance(); }
+  function run(){ loadTheme(); addExtras(); applyOverrides(); buildPanels(); loadProgTerm2(); loadFinance(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
