@@ -545,24 +545,20 @@
                 <span><i class="fa-solid fa-user" style="margin-left: 10px;"></i> صفحتي الشخصية والدرجات السحابية</span>
                 <i class="fa-solid fa-chevron-left" style="font-size: 0.8rem; color: var(--accent-cyan);"></i>
             </button>
-            <button class="menu-item-btn" onclick="navigateTo('curriculumPage')">
-                <span><i class="fa-solid fa-laptop-code" style="margin-left: 10px;"></i> شرح البرمجة (مفصل مطول)</span>
+            <button class="menu-item-btn" onclick="navigateTo('studyHomePage')">
+                <span><i class="fa-solid fa-book-open" style="margin-left: 10px;"></i> التاريخ</span>
                 <i class="fa-solid fa-chevron-left" style="font-size: 0.8rem; color: var(--accent-cyan);"></i>
             </button>
-            <button class="menu-item-btn" onclick="navigateTo('quizzesSelectPage')">
-                <span><i class="fa-solid fa-pen-to-square" style="margin-left: 10px;"></i> اختبارات البرمجة (مجاني/VIP)</span>
+            <button class="menu-item-btn" onclick="navigateTo('curriculumPage')">
+                <span><i class="fa-solid fa-laptop-code" style="margin-left: 10px;"></i> البرمجة</span>
                 <i class="fa-solid fa-chevron-left" style="font-size: 0.8rem; color: var(--accent-cyan);"></i>
             </button>
             <button class="menu-item-btn" onclick="navigateTo('financialCulturePage')">
-                <span><i class="fa-solid fa-coins" style="margin-left: 10px;"></i> كتاب الثقافة المالية (مفصل مطول)</span>
+                <span><i class="fa-solid fa-coins" style="margin-left: 10px;"></i> الثقافة المالية</span>
                 <i class="fa-solid fa-chevron-left" style="font-size: 0.8rem; color: var(--accent-cyan);"></i>
             </button>
-            <button class="menu-item-btn" onclick="navigateTo('studyHomePage')">
-                <span><i class="fa-solid fa-book-open" style="margin-left: 10px;"></i> قسم الدراسة (كتاب المصدر)</span>
-                <i class="fa-solid fa-chevron-left" style="font-size: 0.8rem; color: var(--accent-cyan);"></i>
-            </button>
-            <button class="menu-item-btn" onclick="navigateTo('financeQuizSelectPage')">
-                <span><i class="fa-solid fa-pen-to-square" style="margin-left: 10px;"></i> اختبارات الثقافة المالية</span>
+            <button class="menu-item-btn" onclick="navigateTo('examsPage')">
+                <span><i class="fa-solid fa-pen-to-square" style="margin-left: 10px;"></i> الاختبارات</span>
                 <i class="fa-solid fa-chevron-left" style="font-size: 0.8rem; color: var(--accent-cyan);"></i>
             </button>
             <button class="menu-item-btn" onclick="navigateTo('aiChatPage')">
@@ -671,6 +667,10 @@
             <div class="glass-card">
                 <h2 style="color: var(--accent-cyan); margin-bottom: 10px;"><i class="fa-solid fa-laptop-code"></i> البرمجة وتكنولوجيا المعلومات (الشرح الأكاديمي الموسع)</h2>
                 <p id="pathCustomNotice" style="color: #f59e0b; margin-bottom: 25px; font-size: 0.92rem;"><i class="fa-solid fa-circle-info"></i> الشرح التفصيلي والمطول الشامل لجميع فصول الحوسبة والبرمجة.</p>
+                <div style="background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.3); border-radius: 14px; padding: 16px 18px; margin-bottom: 20px;">
+                    <strong style="color: var(--accent-cyan); display: block; margin-bottom: 8px;"><i class="fa-solid fa-lightbulb"></i> شرح بسيط</strong>
+                    <p style="line-height: 1.9; color: #cbd5e1; font-size: 0.95rem; margin: 0;">البرمجة يعني إنك تقول للكمبيوتر يعمل إيه، خطوة خطوة، بلغة يفهمها. مش محتاج تكون شاطر في الرياضيات عشان تبدأ؛ محتاج تفهم الفكرة وتجرب بإيدك. تحت هتلاقي كل فصل مشروح بالتفصيل: يعني إيه تكنولوجيا معلومات، يعني إيه خوارزمية، وإزاي البرنامج بيشتغل من جوه. اقرا الفصل الأول، وبعدين جرب اختباره من قسم الاختبارات.</p>
+                </div>
                 
                 <div class="units-grid">
                     <div class="unit-card active" onclick="switchUnit(1)" id="ucard-1"><h4>الفصل 1: تكنولوجيا المعلومات</h4></div>
@@ -767,6 +767,10 @@
             <div class="glass-card">
                 <h2 style="color: var(--accent-cyan); margin-bottom: 10px;"><i class="fa-solid fa-coins"></i> كتاب الثقافة المالية (الفائز) - الشرح الأكاديمي الموسّع</h2>
                 <p style="color: #f59e0b; margin-bottom: 25px; font-size: 0.92rem;"><i class="fa-solid fa-circle-info"></i> الشرح الكامل والمطول لجميع وحدات الثقافة المالية الستة لفهم المال والاقتصاد.</p>
+                <div style="background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.3); border-radius: 14px; padding: 16px 18px; margin-bottom: 20px;">
+                    <strong style="color: var(--accent-cyan); display: block; margin-bottom: 8px;"><i class="fa-solid fa-lightbulb"></i> شرح بسيط</strong>
+                    <p style="line-height: 1.9; color: #cbd5e1; font-size: 0.95rem; margin: 0;">الثقافة المالية مش معناها إنك تبقى غني. معناها تعرف فلوسك رايحة فين، وتفرّق بين اللي محتاجه واللي نفسك فيه، وتعرف تدخر، وتعرف يعني إيه فايدة وقرض واستثمار قبل ما حد يلعب عليك. كل وحدة هنا مشروحة بكلام بسيط، وبعدها اختبار صغير تتأكد بيه إنك فهمت.</p>
+                </div>
                 
                 <div class="units-grid">
                     <div class="unit-card active" onclick="switchFinanceUnit(1)" id="fcard-1"><h4>الوحدة 01</h4><p style="font-size:0.8rem; color:var(--text-sub);">أساسيات المال</p></div>
@@ -872,11 +876,46 @@
         <!-- سياسة الخصوصية -->
         <div id="studyHomePage" class="page">
             <div class="section-header" style="margin-bottom: 20px;">
-                <h2 style="color: var(--accent-cyan); margin-bottom: 8px;">قسم الدراسة — كتاب المصدر</h2>
+                <h2 style="color: var(--accent-cyan); margin-bottom: 8px;">التاريخ</h2>
                 <p style="color: var(--text-sub); font-size: 0.92rem;">تلخيص كل درس، ومصطلحاته، واختبار عليه. نتيجتك وأفضل درجة لك بتتحفظ في حسابك.</p>
+            </div>
+            <div class="glass-card" style="background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.3); margin-bottom: 18px;">
+                <strong style="color: var(--accent-cyan); display: block; margin-bottom: 8px;"><i class="fa-solid fa-lightbulb"></i> شرح بسيط</strong>
+                <p style="line-height: 1.9; color: #cbd5e1; font-size: 0.95rem; margin: 0;">التاريخ مش حفظ تواريخ وأسماء. هو حكاية بلدك: إيه اللي حصل، وليه حصل، وإيه اللي اتغير بعده. هنا كل درس بيتفتح لك بكلام بسيط الأول، وبعدين المصطلحات اللي لازم تعرفها، وبعدين اختبار صغير تتأكد بيه إنك فهمت. ابدأ من الدرس الأول وامشي بالترتيب، والمهم تفهم مش تحفظ.</p>
             </div>
             <div id="studyUnitsContainer"></div>
             <div id="studySummaryBox" style="margin-top: 25px;"></div>
+        </div>
+
+        <div id="examsPage" class="page">
+            <div class="section-header" style="margin-bottom: 20px;">
+                <h2 style="color: var(--accent-cyan); margin-bottom: 8px;"><i class="fa-solid fa-pen-to-square"></i> الاختبارات</h2>
+                <p style="color: var(--text-sub); font-size: 0.92rem;">اختار المادة الأول، وبعدين ابدأ الاختبار. نتيجتك وأفضل درجة لك بتتحفظ في حسابك.</p>
+            </div>
+            <div id="examsSubjectStep">
+                <div class="units-grid" style="grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));">
+                    <div class="unit-card" onclick="openExamSubject('history')" style="cursor: pointer;">
+                        <h4><i class="fa-solid fa-book-open"></i> التاريخ</h4>
+                        <p style="font-size: 0.82rem; color: var(--text-sub); margin-top: 6px;">اختبارات دروس التاريخ</p>
+                    </div>
+                    <div class="unit-card" onclick="openExamSubject('prog')" style="cursor: pointer;">
+                        <h4><i class="fa-solid fa-laptop-code"></i> البرمجة</h4>
+                        <p style="font-size: 0.82rem; color: var(--text-sub); margin-top: 6px;">اختبارات البرمجة (مجاني و VIP)</p>
+                    </div>
+                    <div class="unit-card" onclick="openExamSubject('fin')" style="cursor: pointer;">
+                        <h4><i class="fa-solid fa-coins"></i> الثقافة المالية</h4>
+                        <p style="font-size: 0.82rem; color: var(--text-sub); margin-top: 6px;">اختبارات وحدات الثقافة المالية</p>
+                    </div>
+                </div>
+            </div>
+            <div id="examsScopeStep" style="display: none;">
+                <button class="btn-action" style="width: auto; padding: 8px 16px; margin-bottom: 16px;" onclick="examsBackToSubjects()">
+                    <i class="fa-solid fa-arrow-right"></i> رجوع للمواد
+                </button>
+                <h3 id="examsScopeTitle" style="color: var(--accent-cyan); margin: 0 0 6px;"></h3>
+                <p style="color: var(--text-sub); font-size: 0.88rem; margin-bottom: 16px;">اختار النطاق: المنهج كله، ولا وحدة، ولا درس واحد.</p>
+                <div id="examsScopeList"></div>
+            </div>
         </div>
 
         <div id="studyChapterPage" class="page">
@@ -1271,6 +1310,9 @@
             if (pageId === 'studyHomePage' && typeof renderStudyHome === 'function') {
                 renderStudyHome();
             }
+            if (pageId === 'examsPage' && typeof renderExamsPage === 'function') {
+                renderExamsPage();
+            }
         }
 
         function renderScoreHistory() {
@@ -1533,6 +1575,274 @@
             window.open(url, '_blank');
         }
 
+        /* ===== difficulty tagging for the exams section =====
+           History: index of each question inside its chapter's mcq array that is tagged صعب.
+           Everything else in those chapters is متوسط.
+           Programming / finance: the small existing bank is tagged متوسط, and the
+           questions below were written to make a real صعب (and a fuller متوسط) quiz. */
+        var EXAM_HISTORY_HARD = {
+            u1l1: [5, 21, 22, 23, 24, 25],
+            u1l2: [9, 10, 12, 13, 18, 19, 22, 26, 27],
+            u1l3: [3, 6, 7, 8, 14, 23, 27, 29],
+            u1l4: [0, 1, 11, 13, 17, 18, 21, 23, 24, 27, 28],
+            u2l1: [0, 5, 7, 11, 19, 20, 25, 26, 30, 31, 32, 33],
+            u2l2: [0, 1, 3, 5, 6, 13, 14, 16, 19, 20, 24, 25, 28],
+            u2l3: [0, 5, 6, 7, 9, 10, 12, 19, 20, 23, 24, 29],
+            u2l4: [3, 4, 6, 7, 10, 11, 12, 14, 15, 16, 19, 20, 21, 22, 23, 24],
+            u3l1: [0, 7, 13, 14, 15, 20, 21, 26, 30],
+            u3l2: [4, 5, 6, 12, 13, 21, 22],
+            u3l3: [0, 6, 11, 16, 18, 19, 21, 22, 25, 26],
+            u3l4: [1, 3, 5, 9, 10, 15, 23, 24]
+        };
+
+        var EXAM_EXTRA = {
+            "prog:1": [
+                { level: "medium", q: "ما المقصود بالبيانات في الحاسوب؟", options: ["كل الأرقام والحروف والصور التي تُدخل إلى الحاسوب قبل المعالجة", "نتائج المعالجة النهائية فقط", "البرامج المثبتة على الجهاز", "أجزاء الجهاز المادية"], answer: 0, explanation: "البيانات هي المدخلات الخام، والمعلومات هي ناتج معالجتها." },
+                { level: "medium", q: "أي مما يلي يُعد وحدة إدخال؟", options: ["لوحة المفاتيح", "الطابعة", "الشاشة", "السماعات"], answer: 0, explanation: "لوحة المفاتيح تُدخل البيانات إلى الجهاز، أما الطابعة والشاشة والسماعات فوحدات إخراج." },
+                { level: "medium", q: "ما وظيفة وحدة المعالجة المركزية (CPU)؟", options: ["تنفيذ الأوامر ومعالجة البيانات", "تخزين الملفات بشكل دائم", "توصيل الجهاز بالإنترنت", "طباعة النتائج على الورق"], answer: 0, explanation: "المعالج ينفذ التعليمات ويجري العمليات الحسابية والمنطقية." },
+                { level: "medium", q: "ما الفرق الأساسي بين العتاد والبرمجيات؟", options: ["العتاد أجزاء مادية ملموسة، والبرمجيات برامج غير ملموسة", "العتاد برامج والبرمجيات أجزاء مادية", "لا فرق بينهما", "العتاد يعمل بدون كهرباء"], answer: 0, explanation: "العتاد هو المكونات المادية، والبرمجيات هي التعليمات التي تعمل عليها." },
+                { level: "medium", q: "ما المقصود بالبت (Bit)؟", options: ["أصغر وحدة بيانات في الحاسوب وقيمتها صفر أو واحد", "مجموعة من ثمانية بايتات", "وحدة قياس سرعة الإنترنت", "نوع من أنواع الذاكرة"], answer: 0, explanation: "البت هو أصغر وحدة، وثمانية بتات تساوي بايتًا واحدًا." },
+                { level: "hard", q: "جهاز بمعالج سريع لكن ذاكرته العشوائية (RAM) صغيرة جدًا، ما الأثر الأرجح عند تشغيل برامج ثقيلة؟", options: ["يتأثر الأداء سلبًا لأن النظام يضطر للتبديل المستمر مع القرص", "يعمل بنفس سرعة معالجه تمامًا", "تزيد سعة التخزين الدائم تلقائيًا", "لا يتأثر الأداء بحجم الذاكرة"], answer: 0, explanation: "سرعة المعالج وحدها لا تكفي؛ قلة الذاكرة تسبب تبديلًا مستمرًا مع التخزين فيبطؤ الجهاز." },
+                { level: "hard", q: "لماذا لا تكفي سرعة المعالج وحدها للحكم على سرعة الحاسوب؟", options: ["لأن الأداء محصلة تفاعل المعالج والذاكرة وسرعة التخزين ونظام التشغيل", "لأن سرعة المعالج لا تُقاس أصلًا", "لأن الذاكرة أهم من المعالج دائمًا", "لأن نظام التشغيل لا يؤثر في الأداء"], answer: 0, explanation: "العنق الأبطأ بين المكونات هو الذي يحدد الأداء الفعلي." },
+                { level: "hard", q: "ما العلاقة بين قانون مور وتطور القدرة الحسابية؟", options: ["زيادة عدد الترانزستورات على الشريحة رفعت القدرة الحسابية مع انخفاض التكلفة النسبية", "قانون مور يمنع تصغير الترانزستورات", "زيادة الترانزستورات تقلل السرعة دائمًا", "قانون مور يتعلق بسرعة الإنترنت لا بالمعالجات"], answer: 0, explanation: "مضاعفة عدد الترانزستورات دوريًا رفعت الأداء وخفضت التكلفة لكل عملية." },
+                { level: "hard", q: "أي العبارات يوضح الفرق بين الذاكرة المؤقتة والتخزين الدائم؟", options: ["الذاكرة المؤقتة تفقد محتواها عند انقطاع الكهرباء بعكس التخزين الدائم", "التخزين الدائم يفقد محتواه عند إغلاق الجهاز", "كلاهما يفقد محتواه عند إغلاق الجهاز", "لا فرق بينهما في الاحتفاظ بالبيانات"], answer: 0, explanation: "الذاكرة العشوائية متطايرة، والتخزين الدائم يحتفظ بالبيانات بعد إيقاف التشغيل." },
+                { level: "hard", q: "لماذا تُعد البرمجيات الخبيثة خطرًا أكبر من عطل في العتاد؟", options: ["لأنها قد تنتشر وتُسرّب البيانات دون تلف ظاهر يكتشفه المستخدم", "لأنها تسبب حرارة أعلى للمعالج فقط", "لأنها تُصلح الأعطال تلقائيًا", "لأن العتاد لا يتعطل أصلًا"], answer: 0, explanation: "الخطر الخفي الممتد في الشبكة وتسريب البيانات أخطر من عطل مادي ظاهر." }
+            ],
+            "prog:2": [
+                { level: "medium", q: "ما المقصود بالشبكة الحاسوبية؟", options: ["ربط أجهزة معًا لتبادل البيانات والموارد", "برنامج لتحرير الصور", "نوع من أنواع الذاكرة", "وحدة قياس سرعة المعالج"], answer: 0, explanation: "الشبكة تربط الأجهزة لتشارك الملفات والطابعات والاتصال." },
+                { level: "medium", q: "ما وظيفة بروتوكول HTTP؟", options: ["نقل صفحات الويب بين الخادم والمتصفح", "تشفير كلمات السر فقط", "تشغيل برامج الرسوميات", "قياس سرعة الإنترنت"], answer: 0, explanation: "HTTP هو بروتوكول نقل صفحات الويب بين الخادم والعميل." },
+                { level: "medium", q: "ما المقصود بعنوان IP؟", options: ["رقم يعرّف الجهاز داخل الشبكة", "اسم الملف على القرص", "نوع من أنواع المتصفحات", "كلمة مرور الشبكة"], answer: 0, explanation: "عنوان IP يعرّف الجهاز ليصل إليه الطلب في الشبكة." },
+                { level: "medium", q: "ما هي الخوارزمية؟", options: ["خطوات محددة ومرتبة لحل مشكلة", "لغة برمجة جديدة", "قاعدة بيانات جاهزة", "نوع من أنواع العتاد"], answer: 0, explanation: "الخوارزمية تسلسل منظم من الخطوات يؤدي إلى حل المشكلة." },
+                { level: "medium", q: "ما المقصود بقاعدة البيانات؟", options: ["مجموعة بيانات منظمة يمكن البحث فيها وتحديثها", "ملف صور مضغوط", "برنامج لتصفح الإنترنت", "شبكة داخلية بين جهازين"], answer: 0, explanation: "قاعدة البيانات تنظم البيانات لتسهيل الاستعلام والتحديث." },
+                { level: "hard", q: "لماذا يُستخدم التشفير غير المتماثل في بداية اتصال TLS ثم يُنتقل إلى المتماثل؟", options: ["لتبادل المفتاح بأمان ثم الحصول على سرعة أعلى في نقل الجلسة", "لأن المتماثل غير آمن إطلاقًا", "لأن غير المتماثل أسرع دائمًا", "لأن المتصفح يرفض التشفير المتماثل"], answer: 0, explanation: "غير المتماثل آمن لتبادل المفتاح لكنه بطيء، والمتماثل أسرع لنقل بقية الجلسة." },
+                { level: "hard", q: "ما الفرق العملي بين HTTP وHTTPS؟", options: ["HTTPS يضيف تشفيرًا للاتصال فيمنع قراءة البيانات أو تعديلها أثناء النقل", "HTTPS أبطأ فقط ولا يضيف أمانًا", "HTTP أحدث من HTTPS", "لا فرق بينهما في المواقع الحديثة"], answer: 0, explanation: "HTTPS يشفّر القناة عبر TLS فلا يمكن اعتراض المحتوى أو تعديله." },
+                { level: "hard", q: "لماذا تبقى كلمة السر القصيرة خطرًا حتى مع تخزينها مشفرة؟", options: ["لأن قصرها يجعل تخمينها ممكنًا بالقوة الغاشمة عند تسريب قاعدة البيانات", "لأن التشفير يُلغي الحاجة لكلمة سر قوية", "لأن المهاجم يقرأ التشفير مباشرة", "لأن التشفير لا يعمل مع الكلمات القصيرة"], answer: 0, explanation: "التشفير يحمي القيمة لكنه لا يمنع تجربة كل الاحتمالات القصيرة حتى تُطابق." },
+                { level: "hard", q: "ما فائدة بوابة API في نظام مكوّن من خدمات صغيرة؟", options: ["توحيد نقطة الدخول وتنظيم المصادقة وتوزيع الطلبات", "إلغاء الحاجة إلى قاعدة بيانات", "تخزين الصور فقط", "منع التطبيقات من الاتصال بالشبكة"], answer: 0, explanation: "البوابة تنظّم الطلبات وتطبّق المصادقة مركزياً وتوزّع الحمل." },
+                { level: "hard", q: "لماذا تُعد النسخة الاحتياطية المنتظمة ضرورة لا رفاهية؟", options: ["لأن استعادة البيانات بدون نسخة قد تكون مستحيلة بعد الفقد أو التشفير الخبيث", "لأن النسخ يزيد سرعة الجهاز", "لأن النسخ يمنع الأعطال", "لأن النسخ يُلغي الحاجة إلى كلمات السر"], answer: 0, explanation: "بعد الفقد أو التشفير الخبيث لا يوجد طريق للاستعادة إلا نسخة سليمة." }
+            ],
+            "fin:1": [
+                { level: "medium", q: "ما وظائف المال الأساسية؟", options: ["وسيط للتبادل ومقياس للقيمة ومخزن للقيمة", "طباعة النقود فقط", "إلغاء الحاجة للعمل", "زيادة الأسعار"], answer: 0, explanation: "المال يسهّل التبادل ويقيس القيم ويحفظها عبر الزمن." },
+                { level: "medium", q: "ما المقصود بالتضخم؟", options: ["ارتفاع مستمر في المستوى العام للأسعار", "انخفاض قيمة الأصول دائمًا", "زيادة الإنتاج الزراعي", "ثبات الأسعار"], answer: 0, explanation: "التضخم ارتفاع مستمر في الأسعار يقلل القوة الشرائية." },
+                { level: "medium", q: "ما الفرق بين الحاجة والرغبة؟", options: ["الحاجة ضرورية للبقاء والرغبة شيء يمكن الاستغناء عنه", "لا فرق بينهما", "الرغبة أهم من الحاجة", "الحاجة تخص الأغنياء فقط"], answer: 0, explanation: "الحاجة أساسية للبقاء، والرغبة تحسينية يمكن تأجيلها." },
+                { level: "medium", q: "ما المقصود بالميزانية الشخصية؟", options: ["خطة لتوزيع الدخل بين الإنفاق والادخار", "قائمة بأسماء البنوك", "سجل أسعار الأسهم اليومية", "قرض من البنك"], answer: 0, explanation: "الميزانية تحدد أين يذهب كل جزء من الدخل قبل صرفه." },
+                { level: "medium", q: "ما هي الفائدة؟", options: ["مبلغ يُدفع مقابل استخدام المال", "ضريبة على الدخل", "ربح مضمون من الأسهم", "خصم على الأسعار"], answer: 0, explanation: "الفائدة هي تكلفة استخدام مال شخص آخر أو عائد إقراضه." },
+                { level: "hard", q: "لماذا يضر التضخم المدخرات النقدية؟", options: ["لأن القوة الشرائية للنقود تقل مع ارتفاع الأسعار", "لأن النقود تتحول إلى ذهب تلقائيًا", "لأن البنوك تسحب الأرصدة", "لأن الفائدة تختفي تمامًا"], answer: 0, explanation: "الرقم كما هو لكن ما يشتريه صار أقل." },
+                { level: "hard", q: "إذا ارتفع دخلك 10% وارتفعت الأسعار 15% فما الأثر الحقيقي؟", options: ["انخفاض القوة الشرائية الحقيقية رغم زيادة الرقم", "زيادة في القوة الشرائية 25%", "لا يتغير شيء", "زيادة في القوة الشرائية 5%"], answer: 0, explanation: "الزيادة الاسمية أقل من ارتفاع الأسعار، فتنخفض القدرة الحقيقية نحو 5%." },
+                { level: "hard", q: "لماذا يُعد الاقتراض للاستهلاك الكمالي أخطر من الاقتراض للاستثمار؟", options: ["لأن الأول لا يولّد دخلًا يسدد أقساطه والفائدة تتراكم", "لأن الفائدة على الاستهلاك أقل دائمًا", "لأن الاستثمار لا يحتاج أموالًا", "لأن البنوك تمنع الاقتراض للاستهلاك"], answer: 0, explanation: "الاستهلاك لا يعيد المال، فيتحول الدين إلى عبء متزايد." },
+                { level: "hard", q: "ما العلاقة بين الادخار المنتظم والفائدة المركبة؟", options: ["كلما بدأت أبكر وانتظمت زاد أثر التراكم بمرور الوقت", "الفائدة المركبة تعمل فقط مع المبالغ الكبيرة", "الانتظام لا يؤثر في التراكم", "البدء المتأخر يعطي نتيجة أكبر"], answer: 0, explanation: "الزمن مع الانتظام هو ما يجعل التراكم المركب يظهر بقوة." },
+                { level: "hard", q: "لماذا لا تكفي زيادة الدخل وحدها لتحسين الوضع المالي؟", options: ["لأن الإنفاق قد يرتفع بنفس النسبة أو أكثر فيبقى الفائض صفرًا", "لأن الدخل لا يؤثر في الوضع المالي", "لأن الضرائب تُلغي أي زيادة", "لأن الفائض يتحدد بعدد أفراد الأسرة فقط"], answer: 0, explanation: "الفائض هو الفرق بين الدخل والإنفاق، فإن ارتفع الإنفاق بالسرعة نفسها لم يتغير شيء." }
+            ],
+            "fin:2": [
+                { level: "medium", q: "ما نصاب زكاة المال؟", options: ["ما يعادل 85 جرامًا من الذهب تقريبًا", "ألف جنيه دائمًا", "أي مبلغ مهما كان صغيرًا", "ضعف الدخل الشهري"], answer: 0, explanation: "النصاب هو الحد الأدنى الذي تجب فيه الزكاة، ويقدَّر بقيمة 85 جرامًا من الذهب." },
+                { level: "medium", q: "ما مقدار زكاة المال؟", options: ["2.5% إذا حال الحول", "10% كل شهر", "5% كل عام", "20% مرة واحدة"], answer: 0, explanation: "مقدار الزكاة ربع العشر، أي 2.5% من المال الذي بلغ النصاب وحال عليه الحول." },
+                { level: "medium", q: "ما المقصود بالحول؟", options: ["مرور سنة قمرية على المال", "مرور شهر على الدين", "زيادة رأس المال", "دورة محاسبية للشركات"], answer: 0, explanation: "الحول هو السنة القمرية التي يجب أن تمر على المال قبل وجوب الزكاة." },
+                { level: "medium", q: "على من تجب الزكاة؟", options: ["على من يملك نصابًا حال عليه الحول", "على كل مسلم مهما كان ماله", "على من عليه دين فقط", "على الأطفال فقط"], answer: 0, explanation: "الزكاة تجب عند بلوغ النصاب ومرور الحول." },
+                { level: "medium", q: "ما الفرق بين الزكاة والصدقة؟", options: ["الزكاة فريضة محددة المقدار، والصدقة تطوع", "الصدقة فريضة والزكاة تطوع", "لا فرق بينهما", "الزكاة تُدفع مرة في العمر"], answer: 0, explanation: "الزكاة مقدار معلوم ووقت معلوم، والصدقة تطوع بلا حد." },
+                { level: "hard", q: "لماذا ترتبط الزكاة بالنصاب والحول معًا؟", options: ["لضمان أخذها من فائض المال المستقر لا من حاجة الإنسان الأساسية", "لتأخير الزكاة أطول فترة ممكنة", "لأن المال القليل لا يزكى أبدًا", "لأن الحول يحدد نسبة الزكاة"], answer: 0, explanation: "النصاب يستثني ما دون الحاجة، والحول يثبت استقرار المال." },
+                { level: "hard", q: "مالك 100,000 جنيه حال عليه الحول وبلغ النصاب، فما مقدار زكاته؟", options: ["2,500 جنيه", "1,000 جنيه", "5,000 جنيه", "10,000 جنيه"], answer: 0, explanation: "2.5% من 100,000 تساوي 2,500 جنيه." },
+                { level: "hard", q: "لماذا تُحسب الزكاة على المال المدخر لا على الدخل الشهري وحده؟", options: ["لأنها تتعلق بالمال الذي بلغ النصاب وحال عليه الحول", "لأن الدخل الشهري لا يُعد مالًا", "لأن الزكاة على الإنفاق", "لأن المدخرات معفاة من الزكاة"], answer: 0, explanation: "مناط الزكاة هو المال الباقي الذي بلغ النصاب وحال عليه الحول." },
+                { level: "hard", q: "كيف تساهم الزكاة في تقليل الفقر اقتصاديًا؟", options: ["بإعادة توزيع جزء من فائض المال إلى المحتاجين سنويًا", "بمنع الناس من الادخار", "بزيادة الأسعار على الأغنياء", "بإلغاء الملكية الخاصة"], answer: 0, explanation: "الزكاة تدفق سنوي منتظم من فائض المال إلى من يحتاجه." },
+                { level: "hard", q: "لماذا يُنصح بفصل مال الزكاة عن باقي المدخرات؟", options: ["لضمان دفعها في وقتها بدقة دون خلط بالاستهلاك", "لأن الزكاة تُدفع على كل حساب منفصل", "لأن الفصل يضاعف مقدار الزكاة", "لأن البنوك ترفض الحسابات المختلطة"], answer: 0, explanation: "الفصل يسهّل حساب النصاب والحول ويمنع صرف مال الزكاة بالخطأ." }
+            ]
+        };
+
+        /* ================= قسم الاختبارات ================= */
+        function renderExamsPage() {
+            examsBackToSubjects();
+        }
+
+        var examCtx = null;
+
+        function examsBackToSubjects() {
+            var subj = document.getElementById('examsSubjectStep');
+            var scope = document.getElementById('examsScopeStep');
+            if (subj) subj.style.display = 'block';
+            if (scope) scope.style.display = 'none';
+            examCtx = null;
+        }
+
+        function examStore() {
+            var store = studyStore();
+            if (!store.scopes) store.scopes = {};
+            return store.scopes;
+        }
+
+        function examScopeBadge(key) {
+            var sc = examStore()[key];
+            if (sc) {
+                return '<span style="background: rgba(34,197,94,0.15); color: var(--correct-clr); padding: 3px 8px; border-radius: 6px; font-size: 0.78rem;">أفضل نتيجة: ' + sc.best + '%</span>';
+            }
+            return '<span style="background: rgba(148,163,184,0.15); color: var(--text-sub); padding: 3px 8px; border-radius: 6px; font-size: 0.78rem;">لم تبدأ بعد</span>';
+        }
+
+        function examScopeCard(key, title, subtitle, count, label) {
+            return '<div class="unit-card" style="margin-bottom: 10px;">' +
+                '<h4 style="margin-bottom: 6px;">' + title + '</h4>' +
+                '<p style="font-size: 0.85rem; color: var(--text-sub); margin-bottom: 10px;">' + subtitle + ' — ' + count + ' سؤال ' + examScopeBadge(key) + '</p>' +
+                '<button class="btn-action" style="width: auto; padding: 8px 16px; font-size: 0.85rem;" onclick="startExamQuiz(\'' + key + '\', \'' + label.replace(/'/g, "\\'") + '\')">ابدأ الاختبار</button>' +
+                '</div>';
+        }
+
+        function openExamSubject(subject) {
+            var subj = document.getElementById('examsSubjectStep');
+            var scope = document.getElementById('examsScopeStep');
+            var title = document.getElementById('examsScopeTitle');
+            var list = document.getElementById('examsScopeList');
+            var html = '';
+
+            if (subject === 'history') {
+                if (typeof STUDY_DATA === 'undefined' || !STUDY_DATA.chapters || !STUDY_DATA.chapters.length) {
+                    alert('محتوى المادة لسه بيحمّل، جرب تاني بعد لحظة.');
+                    return;
+                }
+                title.innerText = 'التاريخ — اختار النطاق';
+                var allCount = STUDY_DATA.chapters.reduce(function (n, c) { return n + c.mcq.length; }, 0);
+                html += examScopeCard('history:all', 'المنهج كله', 'كل دروس التاريخ', allCount, 'التاريخ — المنهج كله');
+                STUDY_DATA.units.forEach(function (u) {
+                    var chs = STUDY_DATA.chapters.filter(function (c) { return c.unit === u.id; });
+                    var count = chs.reduce(function (n, c) { return n + c.mcq.length; }, 0);
+                    html += examScopeCard('history:unit:' + u.id, 'الوحدة ' + u.id, u.title, count, 'التاريخ — الوحدة ' + u.id + ': ' + u.title);
+                });
+                html += '<h4 style="color: var(--text-sub); margin: 20px 0 10px; font-size: 0.9rem;">أو درس واحد</h4>';
+                STUDY_DATA.chapters.forEach(function (c) {
+                    html += examScopeCard('history:ch:' + c.id, c.title, 'الوحدة ' + c.unit, c.mcq.length, 'التاريخ — ' + c.title);
+                });
+            } else if (subject === 'prog' || subject === 'fin') {
+                var bank = (subject === 'prog') ? fullProgBank : fullFinanceBank;
+                var subjectName = (subject === 'prog') ? 'البرمجة' : 'الثقافة المالية';
+                title.innerText = subjectName + ' — اختار النطاق';
+                var keys = Object.keys(bank).filter(function (k) { return k !== 'paid'; });
+                var total = keys.reduce(function (n, k) { return n + bank[k].length; }, 0);
+                html += examScopeCard(subject + ':all', 'المنهج كله', 'كل أسئلة ' + subjectName, total, subjectName + ' — المنهج كله');
+                keys.forEach(function (k) {
+                    html += examScopeCard(subject + ':unit:' + k, 'الوحدة ' + k, 'أسئلة الوحدة ' + k, bank[k].length, subjectName + ' — الوحدة ' + k);
+                });
+            } else {
+                return;
+            }
+
+            list.innerHTML = html;
+            subj.style.display = 'none';
+            scope.style.display = 'block';
+        }
+
+        var examScopeCtx = null;
+
+        function historyQuestionLevel(chapterId, idx) {
+            var list = EXAM_HISTORY_HARD[chapterId] || [];
+            return list.indexOf(idx) >= 0 ? 'hard' : 'medium';
+        }
+
+        function examQuestions(key, level) {
+            var parts = key.split(':');
+            var subject = parts[0];
+            var kind = parts[1];
+            var arg = parts.slice(2).join(':');
+            var out = [];
+            if (subject === 'history') {
+                STUDY_DATA.chapters.forEach(function (c) {
+                    var inScope = (kind === 'all') || (kind === 'unit' && String(c.unit) === String(arg)) || (kind === 'ch' && c.id === arg);
+                    if (!inScope) return;
+                    c.mcq.forEach(function (q, idx) {
+                        if (level && historyQuestionLevel(c.id, idx) !== level) return;
+                        out.push({ q: q.q, options: q.options, answer: q.answer, explanation: q.explanation });
+                    });
+                });
+            } else {
+                var bank = (subject === 'prog') ? fullProgBank : fullFinanceBank;
+                var keys = Object.keys(bank).filter(function (k) { return k !== 'paid'; });
+                var use = (kind === 'unit') ? [arg] : keys;
+                if (!level || level === 'medium') {
+                    use.forEach(function (k) {
+                        (bank[k] || []).forEach(function (item) {
+                            out.push({ q: item.question, options: item.options, answer: item.answer, explanation: item.explanation });
+                        });
+                    });
+                }
+                use.forEach(function (k) {
+                    (EXAM_EXTRA[subject + ':' + k] || []).forEach(function (item) {
+                        if (level && item.level !== level) return;
+                        out.push({ q: item.q, options: item.options, answer: item.answer, explanation: item.explanation });
+                    });
+                });
+            }
+            return out;
+        }
+
+        function startExamQuiz(key, label) {
+            var questions = examQuestions(key);
+            if (!questions.length) { alert('مفيش أسئلة في النطاق ده.'); return; }
+            var fullLabel = label;
+            examCtx = { key: key, label: fullLabel };
+            studyChapterId = null;
+            studyAnswers = {};
+            studyQuizQuestions = shuffleArray(JSON.parse(JSON.stringify(questions)));
+            document.getElementById('studyQuizTitle').innerText = 'اختبار: ' + fullLabel;
+            document.getElementById('studyQuizResult').style.display = 'none';
+            document.getElementById('studyQuizResult').innerHTML = '';
+            document.getElementById('studyQuizBackBtn').style.display = 'none';
+            document.getElementById('studyQuizFinishBtn').style.display = 'block';
+            var container = document.getElementById('studyQuizQuestions');
+            var html = '';
+            studyQuizQuestions.forEach(function (q, qIdx) {
+                var opts = q.options.map(function (text, i) { return { text: text, originalIndex: i }; });
+                opts = shuffleArray(opts);
+                q.shuffledOptions = opts;
+                q.shuffledAnswer = opts.findIndex(function (o) { return o.originalIndex === q.answer; });
+                html += '<div class="q-card" id="sq-' + qIdx + '">' +
+                    '<div style="font-weight: bold; margin-bottom: 12px; font-size: 1.02rem;">س' + (qIdx + 1) + ': ' + q.q + '</div>' +
+                    '<div>' + opts.map(function (o, i) {
+                        return '<button class="opt-btn" id="sqopt-' + qIdx + '-' + i + '" onclick="studySelect(' + qIdx + ',' + i + ')">' + o.text + '</button>';
+                    }).join('') + '</div>' +
+                    '<div class="explain-box" id="sqexp-' + qIdx + '"><strong>التعليل:</strong> ' + q.explanation + '</div>' +
+                    '</div>';
+            });
+            container.innerHTML = html;
+            updateStudyProgress();
+            switchPage('studyQuizPage');
+        }
+
+        async function saveExamResult(score, total, percent) {
+            var ctx = examCtx;
+            if (!ctx) return;
+            var scopes = examStore();
+            var prev = scopes[ctx.key] || { attempts: 0, best: 0 };
+            scopes[ctx.key] = {
+                attempts: (prev.attempts || 0) + 1,
+                best: Math.max(prev.best || 0, percent),
+                last: percent,
+                score: score,
+                total: total,
+                label: ctx.label,
+                updated: new Date().toISOString()
+            };
+            if (ctx.key.indexOf('history:ch:') === 0) {
+                var chId = ctx.key.slice('history:ch:'.length).replace(/:(medium|hard)$/, '');
+                var store = studyStore();
+                var pch = store.chapters[chId] || { attempts: 0, best: 0 };
+                store.chapters[chId] = {
+                    attempts: (pch.attempts || 0) + 1,
+                    best: Math.max(pch.best || 0, percent),
+                    last: percent,
+                    score: score,
+                    total: total,
+                    updated: new Date().toISOString()
+                };
+                store.lastChapter = chId;
+            }
+            if (!studentSession.scores) studentSession.scores = [];
+            studentSession.scores.push({
+                quizName: ctx.label,
+                isPaid: false,
+                score: score,
+                total: total,
+                percent: percent,
+                date: new Date().toLocaleDateString('ar-EG') + ' ' + new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })
+            });
+            await saveStudyRecord();
+            if (typeof renderScoreHistory === 'function') renderScoreHistory();
+        }
+
         /* ================= قسم الدراسة (كتاب المصدر) ================= */
         let studyQuizQuestions = [];
         let studyAnswers = {};
@@ -1685,7 +1995,11 @@
             res.innerHTML = '<div style="background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.35); border-radius: 12px; padding: 16px; font-size: 1.05rem;">' +
                 '<strong style="color: var(--accent-cyan);">نتيجتك: ' + score + ' من ' + total + ' (' + percent + '%)</strong>' +
                 '<p style="color: var(--text-sub); font-size: 0.9rem; margin-top: 8px;">' + (studentSession ? 'اتحفظت في حسابك.' : 'سجّل دخولك عشان نتيجتك تتحفظ في حسابك.') + ' راجع التعليل تحت كل سؤال، وأعد الاختبار لو حبيت تحسّن أفضل نتيجة.</p></div>';
-            saveStudyResult(studyChapterId, score, total, percent);
+            if (examCtx) {
+                saveExamResult(score, total, percent);
+            } else {
+                saveStudyResult(studyChapterId, score, total, percent);
+            }
         }
 
         async function saveStudyResult(chapterId, score, total, percent) {
@@ -1703,7 +2017,7 @@
             store.lastChapter = chapterId;
             if (!studentSession.scores) studentSession.scores = [];
             studentSession.scores.push({
-                quizName: 'كتاب المصدر — ' + (c ? c.title : ''),
+                quizName: 'التاريخ — ' + (c ? c.title : ''),
                 isPaid: false,
                 score: score,
                 total: total,
