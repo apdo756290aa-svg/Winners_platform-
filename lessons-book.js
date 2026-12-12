@@ -97,14 +97,6 @@
     document.head.appendChild(s);
   }
 
-  function loadVipBank(){
-    if (document.getElementById('vip-bank-js')) return;
-    var s = document.createElement('script');
-    s.id = 'vip-bank-js';
-    s.src = 'vip-bank.js?v=1';
-    document.head.appendChild(s);
-  }
-
   function loadProfileStats(){
     if (document.getElementById('profile-stats-js')) return;
     var s = document.createElement('script');
@@ -197,6 +189,79 @@
     return dedupeQuestions(all).length;
   }
 
+  /* ===== VIP gate =====
+     The flag lives at /vip/{uid} in the database, a node only the admin can write, because a
+     student can write their own /users/{uid} record and could flip a flag stored there.
+     The VIP questions are not shipped in a public file any more: they are read from
+     /vipQuestions after the gate passes, and only VIP accounts may read that node. */
+  var FB_DB = 'https://apdowebsite-99ed7-default-rtdb.europe-west1.firebasedatabase.app';
+
+  function fbToken() {
+    try {
+      if (typeof faizAuth !== 'undefined' && faizAuth.currentUser) return faizAuth.currentUser.getIdToken();
+    } catch (e) {}
+    return Promise.resolve(null);
+  }
+
+  function dbGet(path) {
+    return fbToken().then(function (t) {
+      var url = FB_DB + path + '.json' + (t ? '?auth=' + encodeURIComponent(t) : '');
+      return fetch(url, { cache: 'no-store' }).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      });
+    });
+  }
+
+  function mergeVipQuestions(data) {
+    if (!data) return false;
+    var added = 0;
+    function fill(bank, list) {
+      if (!bank || !Array.isArray(bank.paid) || !Array.isArray(list)) return;
+      list.forEach(function (q) {
+        if (!q || !q.question || !Array.isArray(q.options)) return;
+        var dup = bank.paid.some(function (x) { return x.question === q.question; });
+        if (dup) return;
+        bank.paid.push({ question: q.question, options: q.options, answer: q.answer, explanation: q.explanation });
+        added++;
+      });
+    }
+    try { fill(fullProgBank, data.prog); } catch (e) {}
+    try { fill(fullFinanceBank, data.fin); } catch (e) {}
+    return added > 0;
+  }
+
+  function patchPaidGate() {
+    if (typeof window.openSetupModal !== 'function' || window.openSetupModal.__vipGate) return;
+    var orig = window.openSetupModal;
+    var wrapped = function (type, mode, tier) {
+      if (tier !== 'paid') return orig.apply(this, arguments);
+      var self = this, args = arguments;
+      var uid = '';
+      try { uid = (typeof faizAuth !== 'undefined' && faizAuth.currentUser) ? faizAuth.currentUser.uid : ''; } catch (e) {}
+      if (!uid) {
+        alert('اختبارات التحدي VIP متاحة لحسابات المشتركين فقط. سجّل دخولك الأول.');
+        return;
+      }
+      dbGet('/vip/' + uid).then(function (ok) {
+        if (ok !== true) {
+          alert('اختبارات التحدي VIP متاحة لحسابات المشتركين فقط. كلم صاحب المنصة لو حسابك محتاج تفعيل VIP.');
+          return;
+        }
+        return dbGet('/vipQuestions').then(mergeVipQuestions).then(function () {
+          var had;
+          try { had = studentSession ? studentSession.isVip : undefined; if (studentSession) studentSession.isVip = true; } catch (e) {}
+          orig.apply(self, args);
+          try { if (studentSession) studentSession.isVip = had; } catch (e) {}
+        });
+      }).catch(function () {
+        alert('تعذر التحقق من حالة الاشتراك دلوقتي. جرب تاني بعد لحظة.');
+      });
+    };
+    wrapped.__vipGate = true;
+    window.openSetupModal = wrapped;
+  }
+
   function patchExamQuestions(){
     if (typeof window.examQuestions !== 'function' || window.examQuestions.__qaPatched) return;
     var orig = window.examQuestions;
@@ -264,6 +329,6 @@
     window.openExamSubject = wrapped;
   }
 
-  function run(){ loadTheme(); addExtras(); applyOverrides(); buildPanels(); loadProgTerm2(); loadFinance(); loadFinanceUnit4(); loadVipBank(); loadProfileStats(); patchFinishQuiz(); patchExamQuestions(); patchExamScopes(); }
+  function run(){ loadTheme(); addExtras(); applyOverrides(); buildPanels(); loadProgTerm2(); loadFinance(); loadFinanceUnit4(); loadProfileStats(); patchFinishQuiz(); patchExamQuestions(); patchExamScopes(); patchPaidGate(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
