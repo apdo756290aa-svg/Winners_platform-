@@ -67,7 +67,7 @@
     if (document.getElementById('finance-book-js')) return;
     var s = document.createElement('script');
     s.id = 'finance-book-js';
-    s.src = 'finance-book.js?v=1';
+    s.src = 'finance-book.js?v=2';
     document.head.appendChild(s);
   }
 
