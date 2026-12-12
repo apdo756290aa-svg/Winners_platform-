@@ -89,6 +89,14 @@
     document.head.appendChild(s);
   }
 
+  function loadVipBank(){
+    if (document.getElementById('vip-bank-js')) return;
+    var s = document.createElement('script');
+    s.id = 'vip-bank-js';
+    s.src = 'vip-bank.js?v=1';
+    document.head.appendChild(s);
+  }
+
   function loadProfileStats(){
     if (document.getElementById('profile-stats-js')) return;
     var s = document.createElement('script');
@@ -248,6 +256,6 @@
     window.openExamSubject = wrapped;
   }
 
-  function run(){ loadTheme(); addExtras(); applyOverrides(); buildPanels(); loadProgTerm2(); loadFinance(); loadProfileStats(); patchFinishQuiz(); patchExamQuestions(); patchExamScopes(); }
+  function run(){ loadTheme(); addExtras(); applyOverrides(); buildPanels(); loadProgTerm2(); loadFinance(); loadVipBank(); loadProfileStats(); patchFinishQuiz(); patchExamQuestions(); patchExamScopes(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
