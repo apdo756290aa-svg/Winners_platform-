@@ -77,7 +77,7 @@
     if (document.getElementById('prog-term2-js')) return;
     var s = document.createElement('script');
     s.id = 'prog-term2-js';
-    s.src = 'prog-term2.js?v=1';
+    s.src = 'prog-term2.js?v=2';
     document.head.appendChild(s);
   }
 
