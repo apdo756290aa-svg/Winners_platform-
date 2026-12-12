@@ -97,6 +97,22 @@
     document.head.appendChild(s);
   }
 
+  function loadFinanceUnit5(){
+    if (document.getElementById('finance-unit5-js')) return;
+    var s = document.createElement('script');
+    s.id = 'finance-unit5-js';
+    s.src = 'finance-unit5.js?v=1';
+    document.head.appendChild(s);
+  }
+
+  function loadFinanceUnit6(){
+    if (document.getElementById('finance-unit6-js')) return;
+    var s = document.createElement('script');
+    s.id = 'finance-unit6-js';
+    s.src = 'finance-unit6.js?v=1';
+    document.head.appendChild(s);
+  }
+
   function loadProfileStats(){
     if (document.getElementById('profile-stats-js')) return;
     var s = document.createElement('script');
@@ -329,6 +345,6 @@
     window.openExamSubject = wrapped;
   }
 
-  function run(){ loadTheme(); addExtras(); applyOverrides(); buildPanels(); loadProgTerm2(); loadFinance(); loadFinanceUnit4(); loadProfileStats(); patchFinishQuiz(); patchExamQuestions(); patchExamScopes(); patchPaidGate(); }
+  function run(){ loadTheme(); addExtras(); applyOverrides(); buildPanels(); loadProgTerm2(); loadFinance(); loadFinanceUnit4(); loadFinanceUnit5(); loadFinanceUnit6(); loadProfileStats(); patchFinishQuiz(); patchExamQuestions(); patchExamScopes(); patchPaidGate(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
