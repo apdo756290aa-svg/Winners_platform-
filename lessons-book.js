@@ -63,6 +63,16 @@
     });
   }
 
+  function loadTheme(){
+    if (document.getElementById('ma-theme')) return;
+    try { document.documentElement.style.background = '#0B1526'; } catch (e) {}
+    var l = document.createElement('link');
+    l.id = 'ma-theme';
+    l.rel = 'stylesheet';
+    l.href = 'theme-ma.css?v=1';
+    document.head.appendChild(l);
+  }
+
   function loadFinance(){
     if (document.getElementById('finance-book-js')) return;
     var s = document.createElement('script');
@@ -71,6 +81,6 @@
     document.head.appendChild(s);
   }
 
-  function run(){ addExtras(); applyOverrides(); buildPanels(); loadFinance(); }
+  function run(){ loadTheme(); addExtras(); applyOverrides(); buildPanels(); loadFinance(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
