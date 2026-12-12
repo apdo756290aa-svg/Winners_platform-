@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة إدارة منصة الفائز</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --navy: #0B1526;
+            --surface: #121E33;
+            --surface-2: #1A2A45;
+            --brass: #C2A36B;
+            --off-white: #F2EEE4;
+            --muted: #AAB2BF;
+            --emerald: #35A97C;
+            --error: #C86A5E;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            background: var(--navy);
+            color: var(--off-white);
+            font-family: "Cairo", "Segoe UI", Tahoma, sans-serif;
+            line-height: 1.7;
+        }
+        header {
+            background: var(--surface);
+            border-bottom: 1px solid rgba(194, 163, 107, 0.35);
+            padding: 16px 18px;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+        header h1 { margin: 0; font-size: 1.15rem; color: var(--brass); }
+        header p { margin: 4px 0 0; font-size: 0.82rem; color: var(--muted); }
+        main { padding: 16px; max-width: 1100px; margin: 0 auto; }
+        .card {
+            background: var(--surface);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 14px;
+        }
+        .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+        input[type="search"], input[type="tel"], input[type="text"], input[type="password"], input[type="email"] {
+            flex: 1 1 220px;
+            min-width: 0;
+            background: var(--surface-2);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 10px;
+            color: var(--off-white);
+            padding: 10px 12px;
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border-radius: 10px;
+            border: 1px solid transparent;
+            padding: 9px 14px;
+            font-size: 0.9rem;
+            background: var(--brass);
+            color: #0B1526;
+            font-weight: 700;
+        }
+        button.ghost { background: transparent; border-color: rgba(255, 255, 255, 0.2); color: var(--off-white); font-weight: 500; }
+        button.danger { background: var(--error); color: #fff; }
+        button.ok { background: var(--emerald); color: #06231A; }
+        button:disabled { opacity: 0.5; cursor: not-allowed; }
+        .stats { display: flex; gap: 10px; flex-wrap: wrap; }
+        .stat { flex: 1 1 120px; background: var(--surface-2); border-radius: 12px; padding: 12px; text-align: center; }
+        .stat b { display: block; font-size: 1.35rem; color: var(--brass); }
+        .stat span { font-size: 0.78rem; color: var(--muted); }
+        table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        th, td { padding: 10px 8px; text-align: right; border-bottom: 1px solid rgba(255, 255, 255, 0.07); vertical-align: middle; }
+        th { color: var(--muted); font-weight: 600; font-size: 0.8rem; }
+        .badge { display: inline-block; padding: 2px 9px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; }
+        .badge.vip { background: rgba(194, 163, 107, 0.2); color: var(--brass); }
+        .badge.free { background: rgba(170, 178, 191, 0.15); color: var(--muted); }
+        .muted { color: var(--muted); font-size: 0.85rem; }
+        .banner { border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; font-size: 0.9rem; }
+        .banner.err { background: rgba(200, 106, 94, 0.15); border: 1px solid var(--error); }
+        .banner.info { background: rgba(194, 163, 107, 0.12); border: 1px solid var(--brass); }
+        .banner.ok { background: rgba(53, 169, 124, 0.12); border: 1px solid var(--emerald); }
+        .hidden { display: none !important; }
+        .table-wrap { overflow-x: auto; }
+        #detail { border: 1px solid var(--brass); }
+        .score-row { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px dashed rgba(255,255,255,0.1); font-size: 0.88rem; }
+        @media (max-width: 620px) {
+            th:nth-child(3), td:nth-child(3) { display: none; }
+            main { padding: 12px; }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1><i class="fa-solid fa-user-shield"></i> لوحة إدارة منصة الفائز</h1>
+    <p>الطلبة، حالة الاشتراك، والنتائج — في مكان واحد.</p>
+</header>
+<main>
+    <div id="authBox" class="card hidden">
+        <h3 style="margin-top:0; color: var(--brass);">دخول الإدارة</h3>
+        <div class="row">
+            <input type="email" id="adminEmail" placeholder="إيميل الأدمن">
+            <input type="password" id="adminPassword" placeholder="كلمة السر">
+            <button id="loginBtn">دخول</button>
+        </div>
+        <p class="muted" id="authMsg"></p>
+    </div>
+
+    <div id="notice" class="banner info hidden"></div>
+
+    <div id="app" class="hidden">
+        <div class="card">
+            <div class="stats" id="stats"></div>
+        </div>
+
+        <div class="card">
+            <div class="row">
+                <input type="search" id="search" placeholder="ابحث بالاسم أو رقم الموبايل أو الإيميل">
+                <button class="ghost" id="refreshBtn"><i class="fa-solid fa-rotate"></i> تحديث</button>
+            </div>
+            <p class="muted" id="listInfo" style="margin-bottom:0;"></p>
+        </div>
+
+        <div class="card">
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>الطالب</th>
+                            <th>التواصل</th>
+                            <th>التسجيل</th>
+                            <th>VIP</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentsBody"></tbody>
+                </table>
+            </div>
+            
+        </div>
+
+        <div id="detail" class="card hidden">
+            <div class="row" style="justify-content: space-between;">
+                <h3 id="detailName" style="margin:0; color: var(--brass);"></h3>
+                <button class="ghost" id="closeDetail">إغلاق</button>
+            </div>
+            <p class="muted" id="detailMeta"></p>
+            <div class="row" style="margin: 10px 0;">
+                <input type="tel" id="guardianPhone" placeholder="رقم ولي الأمر (مثال 01012345678)">
+                <button id="savePhoneBtn">حفظ الرقم</button>
+                <button class="ok" id="waBtn"><i class="fa-brands fa-whatsapp"></i> التواصل مع ولي الأمر</button>
+            </div>
+            <p class="muted" id="phoneMsg"></p>
+            <h4 style="margin-bottom:6px;">نتائج الاختبارات</h4>
+            <div id="detailScores"></div>
+        </div>
+    </div>
+</main>
+<script src="admin.js"></script>
+</body>
+</html>
