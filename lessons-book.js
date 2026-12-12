@@ -89,6 +89,14 @@
     document.head.appendChild(s);
   }
 
-  function run(){ loadTheme(); addExtras(); applyOverrides(); buildPanels(); loadProgTerm2(); loadFinance(); }
+  function loadProfileStats(){
+    if (document.getElementById('profile-stats-js')) return;
+    var s = document.createElement('script');
+    s.id = 'profile-stats-js';
+    s.src = 'profile-stats.js?v=1';
+    document.head.appendChild(s);
+  }
+
+  function run(){ loadTheme(); addExtras(); applyOverrides(); buildPanels(); loadProgTerm2(); loadFinance(); loadProfileStats(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
