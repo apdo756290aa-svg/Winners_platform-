@@ -63,6 +63,14 @@
     });
   }
 
-  function run(){ addExtras(); applyOverrides(); buildPanels(); }
+  function loadFinance(){
+    if (document.getElementById('finance-book-js')) return;
+    var s = document.createElement('script');
+    s.id = 'finance-book-js';
+    s.src = 'finance-book.js?v=1';
+    document.head.appendChild(s);
+  }
+
+  function run(){ addExtras(); applyOverrides(); buildPanels(); loadFinance(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
