@@ -662,25 +662,42 @@
             </div>
         </div>
 
-        <!-- صفحة شرح البرمجة (شرح مفصل مطول جداً وعميق) -->
+        <!-- صفحة شرح البرمجة (دروس بنفس شكل دروس التاريخ) -->
         <div id="curriculumPage" class="page">
             <div class="glass-card">
-                <h2 style="color: var(--accent-cyan); margin-bottom: 10px;"><i class="fa-solid fa-laptop-code"></i> البرمجة وتكنولوجيا المعلومات (الشرح الأكاديمي الموسع)</h2>
-                <p id="pathCustomNotice" style="color: #f59e0b; margin-bottom: 25px; font-size: 0.92rem;"><i class="fa-solid fa-circle-info"></i> الشرح التفصيلي والمطول الشامل لجميع فصول الحوسبة والبرمجة.</p>
+                <h2 style="color: var(--accent-cyan); margin-bottom: 10px;"><i class="fa-solid fa-laptop-code"></i> البرمجة وتكنولوجيا المعلومات</h2>
+                <p id="pathCustomNotice" style="color: #f59e0b; margin-bottom: 25px; font-size: 0.92rem;"><i class="fa-solid fa-circle-info"></i> أربع دروس بالترتيب: شرح بسيط، بعدها المصطلحات، وبعدها اختبار صغير على الدرس.</p>
                 <div style="background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.3); border-radius: 14px; padding: 16px 18px; margin-bottom: 20px;">
                     <strong style="color: var(--accent-cyan); display: block; margin-bottom: 8px;"><i class="fa-solid fa-lightbulb"></i> شرح بسيط</strong>
-                    <p style="line-height: 1.9; color: #cbd5e1; font-size: 0.95rem; margin: 0;">البرمجة يعني إنك تقول للكمبيوتر يعمل إيه، خطوة خطوة، بلغة يفهمها. مش محتاج تكون شاطر في الرياضيات عشان تبدأ؛ محتاج تفهم الفكرة وتجرب بإيدك. تحت هتلاقي كل فصل مشروح بالتفصيل: يعني إيه تكنولوجيا معلومات، يعني إيه خوارزمية، وإزاي البرنامج بيشتغل من جوه. اقرا الفصل الأول، وبعدين جرب اختباره من قسم الاختبارات.</p>
+                    <p style="line-height: 1.9; color: #cbd5e1; font-size: 0.95rem; margin: 0;">البرمجة يعني إنك تقول للكمبيوتر يعمل إيه، خطوة خطوة، بلغة يفهمها. مش محتاج تكون شاطر في الرياضيات عشان تبدأ؛ محتاج تفهم الفكرة وتجرب بإيدك. هنا كل درس بيتفتح لك بكلام بسيط الأول، وبعدين المصطلحات اللي لازم تعرفها، وبعدين اختبار صغير تتأكد بيه إنك فهمت. ابدأ من الدرس الأول وامشي بالترتيب.</p>
                 </div>
-                
+
                 <div class="units-grid">
-                    <div class="unit-card active" onclick="switchUnit(1)" id="ucard-1"><h4>الفصل 1: تكنولوجيا المعلومات</h4></div>
-                    <div class="unit-card" onclick="switchUnit(2)" id="ucard-2"><h4>الفصل 2: الأمن السيبراني</h4></div>
-                    <div class="unit-card" onclick="switchUnit(3)" id="ucard-3"><h4>الفصل 3: تطبيقات الويب</h4></div>
-                    <div class="unit-card" onclick="switchUnit(4)" id="ucard-4"><h4>الفصل 4: تصميم الويب UX</h4></div>
+                    <div class="unit-card active" onclick="switchUnit(1)" id="ucard-1"><h4>الدرس 1: تكنولوجيا المعلومات</h4></div>
+                    <div class="unit-card" onclick="switchUnit(2)" id="ucard-2"><h4>الدرس 2: الأمن السيبراني</h4></div>
+                    <div class="unit-card" onclick="switchUnit(3)" id="ucard-3"><h4>الدرس 3: تطبيقات الويب</h4></div>
+                    <div class="unit-card" onclick="switchUnit(4)" id="ucard-4"><h4>الدرس 4: تصميم الويب UX</h4></div>
                 </div>
 
                 <div id="unit-content-1" class="unit-content-section active">
-                    <h3 style="color: var(--accent-cyan); margin-bottom: 16px;">الفصل الأول: تكنولوجيا المعلومات ومجتمع الحاسب (موسّع)</h3>
+                    <h3 style="color: var(--accent-cyan); margin-bottom: 16px;">الدرس 1: تكنولوجيا المعلومات ومجتمع الحاسب</h3>
+                    <div style="background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.3); border-radius: 14px; padding: 16px 18px; margin-bottom: 18px;">
+                        <strong style="color: var(--accent-cyan); display: block; margin-bottom: 8px;"><i class="fa-solid fa-lightbulb"></i> شرح بسيط</strong>
+                        <p style="line-height: 1.9; color: #cbd5e1; font-size: 0.95rem; margin: 0;">تكنولوجيا المعلومات هي كل حاجة بتخلّي الكمبيوتر ينفع في شغل حقيقي: الجهاز نفسه، والبرامج اللي عليه، والشبكة اللي بتوصله بغيره، والبيانات اللي بيتعامل معاها. أول ما اتعملت أجهزة الكمبيوتر كانت ضخمة وبتحرق كهرباء كتير وتولّد حرارة، وبعدها بقت أصغر وأسرع بفضل الترانزستور والدوائر المتكاملة. الفصل ده بيحكي القصة دي، وبعدها يعرّفك يعني إيه خوارزمية وإزاي البرنامج بيتنفّذ خطوة خطوة.</p>
+                    </div>
+                    <div class="topic-box">
+                        <h4><i class="fa-solid fa-bookmark"></i> المصطلحات اللي لازم تعرفها</h4>
+                        <ul style="line-height: 2; color: #cbd5e1; font-size: 0.93rem; margin: 0; padding-right: 20px;">
+                            <li><strong>ENIAC:</strong> أول حاسوب إلكتروني عملاق، اعتمد على آلاف الصمامات المفرغة كعناصر تحكم وتبديل.</li><li><strong>الصمام المفرغ (Vacuum Tube):</strong> قطعة قديمة للتحكم الكهربائي، بتستهلك طاقة ضخمة وتولّد حرارة وتحرق بسرعة.</li><li><strong>الترانزستور:</strong> بديل الصمام المفرغ؛ صغّر الأجهزة وخفّض استهلاك الطاقة وفتح الطريق للدوائر المتكاملة.</li><li><strong>قانون مور:</strong> عدد الترانزستورات في المعالج بيتضاعف تقريبًا كل سنتين، فترتفع الكفاءة وتنخفض التكلفة.</li><li><strong>النفق الكمومي:</strong> عند التصغير الشديد تقفز الإلكترونات عبر الحواجز العازلة فيتسرّب التيار وتزيد الحرارة.</li>
+                        </ul>
+                    </div>
+                    <div style="text-align: center; margin: 18px 0;">
+                        <button class="btn-action" onclick="startProgLessonQuiz(1)"><i class="fa-solid fa-pen-to-square"></i> اختبر نفسك على الدرس</button>
+                        <p style="color: var(--text-sub); font-size: 0.85rem; margin-top: 8px;">اختبار قصير على الفصل ده بس، ودرجتك بتتحفظ في حسابك.</p>
+                    </div>
+                    <details style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 14px 16px;">
+                        <summary style="cursor: pointer; color: var(--accent-cyan); font-weight: 700;">تفاصيل أكتر (الشرح الموسّع)</summary>
+                        <div style="margin-top: 14px;">
                     <div class="topic-box">
                         <h4>1. جذور الحوسبة وتطور الحواسيب (ENIAC والأجيال الأولى)</h4>
                         <p>• بدأ عصر الحوسبة الإلكترونية الحديثة مع ظهور حاسوب (ENIAC) العملاق، والذي اعتمد بشكل كلي على آلاف "الصمامات المفرغة" (Vacuum Tubes) كعناصر تحكم وتبديل كهربائي.</p>
@@ -692,10 +709,29 @@
                         <p>• <strong>قانون مور (Moore's Law):</strong> هو المبدأ الهندسي الذي ينص على أن عدد الترانزستورات داخل المعالج يتضاعف تقريباً كل عامين، مما يرفع الكفاءة ويخفض التكلفة.</p>
                         <p>• عند محاولة تصغير البوابات المنطقية لأبعاد نانومترية متناهية الصغر تقترب من حجم الذرات الفردية، تظهر ظاهرة "النفق الكمومي" (Quantum Tunneling)، حيث تقفز الإلكترونات عبر الحواجز العازلة مسببة تسرباً للتيار وارتفاعاً حاداً في الحرارة.</p>
                     </div>
+                        </div>
+                    </details>
                 </div>
 
                 <div id="unit-content-2" class="unit-content-section">
-                    <h3 style="color: var(--accent-cyan); margin-bottom: 16px;">الفصل الثاني: الأمن السيبراني وحماية البنى التحتية (موسّع)</h3>
+                    <h3 style="color: var(--accent-cyan); margin-bottom: 16px;">الدرس 2: الأمن السيبراني وحماية البنى التحتية</h3>
+                    <div style="background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.3); border-radius: 14px; padding: 16px 18px; margin-bottom: 18px;">
+                        <strong style="color: var(--accent-cyan); display: block; margin-bottom: 8px;"><i class="fa-solid fa-lightbulb"></i> شرح بسيط</strong>
+                        <p style="line-height: 1.9; color: #cbd5e1; font-size: 0.95rem; margin: 0;">الأمن السيبراني معناه تحمي بياناتك وأنظمتك من حد بيحاول ياخدها أو يوقفها. لما تفتح موقع وتلاقي القفل جنب العنوان، فيه تشفير شغال بيخلي أي حد في النص يشوف شفرة مش كلام مفهوم. الشركات كذلك بتفصل الخوادم العامة عن الشبكة الداخلية بمنطقة عازلة، وبتشتغل بقاعدة بسيطة: متثقش في حد افتراضيًا، واتأكد من هويته وصلاحياته كل مرة.</p>
+                    </div>
+                    <div class="topic-box">
+                        <h4><i class="fa-solid fa-bookmark"></i> المصطلحات اللي لازم تعرفها</h4>
+                        <ul style="line-height: 2; color: #cbd5e1; font-size: 0.93rem; margin: 0; padding-right: 20px;">
+                            <li><strong>TLS:</strong> بروتوكول تأمين الاتصال بالإنترنت، بيجمع بين تشفير غير متماثل في البداية وتشفير متماثل بعد كده.</li><li><strong>التشفير غير المتماثل:</strong> بيستخدم مفتاحين عام وخاص لتأسيس اتصال آمن وتبادل مفتاح الجلسة.</li><li><strong>التشفير المتماثل:</strong> بيستخدم مفتاح واحد لنقل كميات البيانات الكبيرة بسرعة وكفاءة خلال الجلسة.</li><li><strong>DMZ:</strong> منطقة عازلة بتفصل خوادم الويب العامة عن الشبكة الداخلية الحساسة.</li><li><strong>Zero Trust:</strong> منهج بيقول: متثقش في أي مستخدم أو جهاز افتراضيًا، وتحقق من الهوية والصلاحيات باستمرار.</li>
+                        </ul>
+                    </div>
+                    <div style="text-align: center; margin: 18px 0;">
+                        <button class="btn-action" onclick="startProgLessonQuiz(2)"><i class="fa-solid fa-pen-to-square"></i> اختبر نفسك على الدرس</button>
+                        <p style="color: var(--text-sub); font-size: 0.85rem; margin-top: 8px;">اختبار قصير على الفصل ده بس، ودرجتك بتتحفظ في حسابك.</p>
+                    </div>
+                    <details style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 14px 16px;">
+                        <summary style="cursor: pointer; color: var(--accent-cyan); font-weight: 700;">تفاصيل أكتر (الشرح الموسّع)</summary>
+                        <div style="margin-top: 14px;">
                     <div class="topic-box">
                         <h4>1. بروتوكول التشفير TLS والعمارة المزدوجة</h4>
                         <p>• يعتمد أمان الإنترنت الحديث على بروتوكول TLS (Transport Layer Security)، والذي يدمج بين نوعين أساسيين من التشفير:</p>
@@ -707,24 +743,64 @@
                         <p>• تصميم الشبكات يعتمد على فصل خوادم الويب العامة عن الشبكة الداخلية الحساسة عبر منطقة عازلة تُسمى (DMZ) لحماية البيانات من الاختراقات.</p>
                         <p>• نهج "انعدام الثقة" (Zero Trust) يتبنى قاعدة صارمة: لا تثق أبداً في أي مستخدم أو جهاز افتراضياً، وتحقق باستمرار من الهوية والصلاحيات.</p>
                     </div>
+                        </div>
+                    </details>
                 </div>
 
                 <div id="unit-content-3" class="unit-content-section">
-                    <h3 style="color: var(--accent-cyan); margin-bottom: 16px;">الفصل الثالث: هندسة وتصميم تطبيقات الويب (موسّع)</h3>
+                    <h3 style="color: var(--accent-cyan); margin-bottom: 16px;">الدرس 3: هندسة وتصميم تطبيقات الويب</h3>
+                    <div style="background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.3); border-radius: 14px; padding: 16px 18px; margin-bottom: 18px;">
+                        <strong style="color: var(--accent-cyan); display: block; margin-bottom: 8px;"><i class="fa-solid fa-lightbulb"></i> شرح بسيط</strong>
+                        <p style="line-height: 1.9; color: #cbd5e1; font-size: 0.95rem; margin: 0;">أي تطبيق ويب كبير بيتقسم لثلاث طبقات: حاجة المستخدم بيشوفها ويتعامل معاها، وحاجة بتفكر وبتاخد القرارات، وحاجة بتخزّن البيانات. الفصل بينهم مش تنظير: لو طبقة وقعت أو احتاجت تطوير التانية بتفضل شغالة، واللي بيدخل من الواجهة مش بيلاقي قاعدة البيانات قدامه.</p>
+                    </div>
+                    <div class="topic-box">
+                        <h4><i class="fa-solid fa-bookmark"></i> المصطلحات اللي لازم تعرفها</h4>
+                        <ul style="line-height: 2; color: #cbd5e1; font-size: 0.93rem; margin: 0; padding-right: 20px;">
+                            <li><strong>Frontend:</strong> طبقة العرض والواجهة اللي المستخدم بيتعامل معاها مباشرة.</li><li><strong>Backend:</strong> طبقة المنطق والمعالجة اللي بتنفّذ القواعد وتربط الواجهة بقاعدة البيانات.</li><li><strong>Database:</strong> طبقة تخزين البيانات والرجوع لها عند الحاجة.</li><li><strong>الهيكلية ثلاثية الطبقات (3-Tier):</strong> فصل النظام لثلاث طبقات مستقلة، وهو المعيار الأساسي في تطوير الويب.</li>
+                        </ul>
+                    </div>
+                    <div style="text-align: center; margin: 18px 0;">
+                        <button class="btn-action" onclick="startProgLessonQuiz(3)"><i class="fa-solid fa-pen-to-square"></i> اختبر نفسك على الدرس</button>
+                        <p style="color: var(--text-sub); font-size: 0.85rem; margin-top: 8px;">اختبار قصير على الفصل ده بس، ودرجتك بتتحفظ في حسابك.</p>
+                    </div>
+                    <details style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 14px 16px;">
+                        <summary style="cursor: pointer; color: var(--accent-cyan); font-weight: 700;">تفاصيل أكتر (الشرح الموسّع)</summary>
+                        <div style="margin-top: 14px;">
                     <div class="topic-box">
                         <h4>1. الهيكلية ثلاثية الطبقات (3-Tier Architecture)</h4>
                         <p>• تُعد الهيكلية ثلاثية الطبقات المعيار الهندسي الأهم في تطوير الويب، حيث يتم فصل النظام إلى: طبقة العرض والواجهة الأمامية (Frontend)، طبقة معالجة البيانات والمنطق (Backend)، وطبقة تخزين البيانات (Database).</p>
                         <p>• هذا الفصل التام يمنع الاختراقات المباشرة ويسهل عملية التوسع وصيانة التطبيقات الضخمة بكفاءة عالية.</p>
                     </div>
+                        </div>
+                    </details>
                 </div>
 
                 <div id="unit-content-4" class="unit-content-section">
-                    <h3 style="color: var(--accent-cyan); margin-bottom: 16px;">الفصل الرابع: تصميم واجهات وتجربة المستخدم UX/UI (موسّع)</h3>
+                    <h3 style="color: var(--accent-cyan); margin-bottom: 16px;">الدرس 4: تصميم واجهات وتجربة المستخدم UX/UI</h3>
+                    <div style="background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.3); border-radius: 14px; padding: 16px 18px; margin-bottom: 18px;">
+                        <strong style="color: var(--accent-cyan); display: block; margin-bottom: 8px;"><i class="fa-solid fa-lightbulb"></i> شرح بسيط</strong>
+                        <p style="line-height: 1.9; color: #cbd5e1; font-size: 0.95rem; margin: 0;">تصميم الواجهة مش ذوق شخصي؛ فيه قواعد بتخلي المستخدم يلاقي اللي هو عايزه بسرعة. قبل ما تكتب كود بتبني شخصية وهمية للمستخدم الحقيقي عشان تعرف هو عايز إيه، وبعدها بترتب الشاشة بأربع قواعد بصرية: تباين، تكرار، محاذاة، تقارب. التنسيق الحلو لوحده مش كفاية لو المستخدم مش لاقي اللي بيدور عليه.</p>
+                    </div>
+                    <div class="topic-box">
+                        <h4><i class="fa-solid fa-bookmark"></i> المصطلحات اللي لازم تعرفها</h4>
+                        <ul style="line-height: 2; color: #cbd5e1; font-size: 0.93rem; margin: 0; padding-right: 20px;">
+                            <li><strong>UX:</strong> تجربة المستخدم: إزاي الرحلة كلها مريحة ومنطقية من أول ما يفتح لحد ما يوصل لهدفه.</li><li><strong>UI:</strong> الواجهة اللي المستخدم بيشوفها ويلمسها: أزرار، ألوان، خطوط، ترتيب.</li><li><strong>Persona:</strong> شخصية مستخدم وهمية بتمثل جمهور حقيقي، عشان تصمم على احتياجات فعلية مش تخمين.</li><li><strong>قواعد CRAP:</strong> Contrast تباين، Repetition تكرار، Alignment محاذاة، Proximity تقارب.</li>
+                        </ul>
+                    </div>
+                    <div style="text-align: center; margin: 18px 0;">
+                        <button class="btn-action" onclick="startProgLessonQuiz(4)"><i class="fa-solid fa-pen-to-square"></i> اختبر نفسك على الدرس</button>
+                        <p style="color: var(--text-sub); font-size: 0.85rem; margin-top: 8px;">اختبار قصير على الفصل ده بس، ودرجتك بتتحفظ في حسابك.</p>
+                    </div>
+                    <details style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 14px 16px;">
+                        <summary style="cursor: pointer; color: var(--accent-cyan); font-weight: 700;">تفاصيل أكتر (الشرح الموسّع)</summary>
+                        <div style="margin-top: 14px;">
                     <div class="topic-box">
                         <h4>1. مبادئ الـ Persona وقواعد CRAP البصرية</h4>
                         <p>• بناء "شخصية المستخدم الوهمية" (Persona) يتيح للمصممين دراسة احتياجات ودوافع الجمهور الحقيقي بعمق قبل كتابة أي كود برمجي.</p>
                         <p>• <strong>قواعد CRAP:</strong> تشمل التباين (Contrast) لإبراز العناصر، التكرار (Repetition) للاتساق البصري، المحاذاة (Alignment) للتنظيم، والتقارب (Proximity) لتجميع العناصر المرتبطة.</p>
                     </div>
+                        </div>
+                    </details>
                 </div>
             </div>
         </div>
@@ -744,6 +820,8 @@
                     <div class="checkbox-group" id="unitsCheckboxContainer">
                         <label class="checkbox-item"><input type="checkbox" value="1" checked onchange="updateSelectedQCount('prog')"><span>الفصل 1: تكنولوجيا المعلومات</span></label>
                         <label class="checkbox-item"><input type="checkbox" value="2" checked onchange="updateSelectedQCount('prog')"><span>الفصل 2: الأمن السيبراني</span></label>
+                        <label class="checkbox-item"><input type="checkbox" value="3" onchange="updateSelectedQCount('prog')"><span>الفصل 3: تطبيقات الويب</span></label>
+                        <label class="checkbox-item"><input type="checkbox" value="4" onchange="updateSelectedQCount('prog')"><span>الفصل 4: تصميم الويب UX</span></label>
                     </div>
                     <div style="margin-top: 20px; text-align: center;">
                         <p style="font-size: 1rem; margin-bottom: 15px;">الأسئلة المختارة: <strong id="calculatedProgQCount" style="color: var(--accent-cyan); font-size: 1.2rem;">2</strong></p>
@@ -1048,6 +1126,20 @@
             2: [
                 { question: "لماذا يبدأ بروتوكول TLS بتشفير غير متماثل ثم يتحول لمتماثل؟", options: ["لأمان عالٍ لتبادل المفتاح وسرعة فائقة لنقل الجلسة", "لأن المتصفح يرفض المتماثل", "لتخفيض الذاكرة", "محظور دولياً"], answer: 0, explanation: "غير المتماثل آمن وبطيء لتبادل المفتاح، والمتماثل سريع لكامل الجلسة." }
             ],
+            3: [
+                { question: "لماذا تُعدّ الهيكلية ثلاثية الطبقات أكثر أمانًا من وضع كل شيء في خادم واحد؟", options: ["لأن فصل قاعدة البيانات عن الواجهة العامة يمنع الوصول المباشر إليها من الإنترنت", "لأنها تجمع كل الطبقات في خادم واحد", "لأنها تلغي الحاجة إلى قاعدة بيانات", "لأنها تعمل بدون خادم"], answer: 0, explanation: "الفصل بين الطبقات يمنع وصول المستخدم العام إلى قاعدة البيانات مباشرة." },
+                { question: "أي طبقة يتعامل معها المستخدم مباشرة في تطبيق ويب؟", options: ["طبقة العرض (Frontend)", "طبقة المنطق (Backend)", "طبقة قاعدة البيانات", "طبقة التشفير"], answer: 0, explanation: "الواجهة الأمامية هي ما يراه المستخدم ويتعامل معه." },
+                { question: "ما الفائدة التشغيلية لفصل الطبقات عندما يكبر التطبيق؟", options: ["إمكانية توسيع أو صيانة طبقة دون تعطيل الطبقتين الأخريين", "زيادة تكرار الكود في كل طبقة", "منع التوسع المستقبلي", "إلغاء الحاجة إلى الاختبار"], answer: 0, explanation: "الفصل يسمح بالصيانة والتوسع طبقة بطبقة." },
+                { question: "طبقة Backend مسؤولة عن:", options: ["معالجة المنطق والبيانات بين الواجهة وقاعدة البيانات", "عرض التصميم للمستخدم", "تخزين الملفات فقط", "تشفير الاتصال فقط"], answer: 0, explanation: "المنطق والمعالجة هما عمل طبقة الخادم." },
+                { question: "ما الخطر إذا نُفّذ التحقق من قواعد العمل داخل الواجهة فقط؟", options: ["يمكن تعديل الطلبات من جهة العميل وتجاوز القواعد لأن التحقق صار في مكان مكشوف", "تنخفض سرعة التحميل فقط", "يزيد حجم قاعدة البيانات", "يختفي التشفير"], answer: 0, explanation: "التحقق في الواجهة مكشوف، فلازم يكون في طبقة الخادم." }
+            ],
+            4: [
+                { question: "ما الهدف من بناء Persona قبل كتابة الكود؟", options: ["فهم احتياجات الجمهور ودوافعه بناءً على مستخدم حقيقي لا على تخمين", "اختيار لون الموقع", "قياس سرعة الخادم", "كتابة قاعدة البيانات"], answer: 0, explanation: "الـPersona تمثل جمهورًا حقيقيًا فيُبنى التصميم على احتياج فعلي." },
+                { question: "ماذا يعني حرف C في قواعد CRAP؟", options: ["التباين (Contrast) لإبراز العناصر", "التكرار (Repetition)", "المحاذاة (Alignment)", "التقارب (Proximity)"], answer: 0, explanation: "C تعني Contrast." },
+                { question: "ماذا تعني قاعدة التقارب (Proximity)؟", options: ["تجميع العناصر المرتبطة في مكان واحد", "تباعد كل عنصر عن الآخر", "تكرار نفس اللون", "محاذاة كل النصوص لليمين"], answer: 0, explanation: "التقارب يجمع المرتبط ويُبعد غير المرتبط." },
+                { question: "لماذا يُعدّ التكرار (Repetition) مفيدًا في الواجهة؟", options: ["لأنه يخلق اتساقًا بصريًا يجعل الواجهة أسهل في الفهم", "لأنه يزيد عدد العناصر", "لأنه يخفي المحتوى", "لأنه يلغي الحاجة للمحاذاة"], answer: 0, explanation: "التكرار ينتج اتساقًا يسهّل الفهم." },
+                { question: "واجهة مرتبة بصريًا لكن المستخدم لا يجد الزر الذي يحتاجه. أين الخلل الأساسي؟", options: ["في تجربة المستخدم (UX) لا في التنسيق البصري وحده", "في سرعة الخادم", "في قاعدة البيانات", "في التشفير"], answer: 0, explanation: "الترتيب البصري لا يعوّض عن خلل في رحلة المستخدم." }
+            ],
             paid: [
                 { question: "سؤال مدفوع (VIP): ما هي الآلية الأمثل لحماية قواعد البيانات من هجمات الحقن SQL Injection؟", options: ["استخدام الاستعلامات المعدة مسبقاً Prepared Statements", "حذف كلمات السر", "إيقاف السيرفر", "استخدام ملفات النصية"], answer: 0, explanation: "Prepared Statements تفصل البيانات عن أوامر الاستعلام تماماً لتأمين النظام." },
                 { question: "سؤال مدفوع (VIP): في العمارة المصغرة Microservices، ما فائدة API Gateway؟", options: ["توجيه الطلبات، المصادقة المركزية، وتخفيف الضغط", "بطء النظام", "إلغاء السيرفرات", "تخزين الصور فقط"], answer: 0, explanation: "بوابة API تنظم وتدير كافة الطلبات الخارجية بكفاءة عالية وأمان." }
@@ -1116,6 +1208,15 @@
             document.querySelectorAll('#curriculumPage .unit-content-section').forEach(s => s.classList.remove('active'));
             document.getElementById(`ucard-${unitNum}`).classList.add('active');
             document.getElementById(`unit-content-${unitNum}`).classList.add('active');
+        }
+
+        function startProgLessonQuiz(n) {
+            const boxes = document.querySelectorAll('#unitsCheckboxContainer input[type="checkbox"]');
+            boxes.forEach(cb => { cb.checked = (cb.value === String(n)); });
+            updateSelectedQCount('prog');
+            switchQuizTypeTab('prog', 'free');
+            switchPage('quizzesSelectPage');
+            openSetupModal('prog', 'standard', 'free');
         }
 
         function switchFinanceUnit(unitNum) {
@@ -3096,4 +3197,4 @@
         }
     </script>
 </body>
-      </html>
+    </html>
