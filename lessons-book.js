@@ -160,6 +160,27 @@
     });
   }
 
+  function qText(q){ return String((q && (q.question || q.q)) || '').trim(); }
+
+  /* The finance unit banks repeat the lesson banks question for question, and a few
+     programming questions sit in two lessons, so "المنهج كله" asked the same question twice. */
+  function dedupeQuestions(list){
+    var seen = {}, out = [];
+    (list || []).forEach(function (q) {
+      var t = qText(q);
+      if (!t || seen[t]) return;
+      seen[t] = 1;
+      out.push(q);
+    });
+    return out;
+  }
+
+  function uniqueCount(bank, keys){
+    var all = [];
+    keys.forEach(function (k) { all = all.concat(bank[k] || []); });
+    return dedupeQuestions(all).length;
+  }
+
   function patchExamQuestions(){
     if (typeof window.examQuestions !== 'function' || window.examQuestions.__qaPatched) return;
     var orig = window.examQuestions;
@@ -173,8 +194,10 @@
           if (k.indexOf('__merged_') === 0) { saved.push([b, k, b[k]]); delete b[k]; }
         });
       });
-      try { return orig.apply(this, arguments); }
+      var res;
+      try { res = orig.apply(this, arguments); }
       finally { saved.forEach(function (s) { s[0][s[1]] = s[2]; }); }
+      return Array.isArray(res) ? dedupeQuestions(res) : res;
     };
     wrapped.__qaPatched = true;
     window.examQuestions = wrapped;
@@ -189,7 +212,7 @@
         var bank = (subject === 'prog') ? fullProgBank : fullFinanceBank;
         var name = (subject === 'prog') ? 'البرمجة' : 'الثقافة المالية';
         var keys = bankKeys(bank);
-        var total = keys.reduce(function (n, k) { return n + bank[k].length; }, 0);
+        var total = uniqueCount(bank, keys);
         var html = window.examScopeCard(subject + ':all', 'المنهج كله', 'كل أسئلة ' + name, total, name + ' — المنهج كله');
         keys.forEach(function (k) {
           var label, sub, long, m;
