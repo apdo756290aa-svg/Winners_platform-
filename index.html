@@ -1684,7 +1684,7 @@
             res.style.display = 'block';
             res.innerHTML = '<div style="background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.35); border-radius: 12px; padding: 16px; font-size: 1.05rem;">' +
                 '<strong style="color: var(--accent-cyan);">نتيجتك: ' + score + ' من ' + total + ' (' + percent + '%)</strong>' +
-                '<p style="color: var(--text-sub); font-size: 0.9rem; margin-top: 8px;">اتحفظت في حسابك. راجع التعليل تحت كل سؤال، وأعد الاختبار لو حبيت تحسّن أفضل نتيجة.</p></div>';
+                '<p style="color: var(--text-sub); font-size: 0.9rem; margin-top: 8px;">' + (studentSession ? 'اتحفظت في حسابك.' : 'سجّل دخولك عشان نتيجتك تتحفظ في حسابك.') + ' راجع التعليل تحت كل سؤال، وأعد الاختبار لو حبيت تحسّن أفضل نتيجة.</p></div>';
             saveStudyResult(studyChapterId, score, total, percent);
         }
 
