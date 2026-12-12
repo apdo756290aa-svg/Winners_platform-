@@ -78,6 +78,15 @@
     var s = document.createElement('script');
     s.id = 'prog-term2-js';
     s.src = 'prog-term2.js?v=2';
+    s.onload = function () { loadProgTerm2Ch7(); };
+    document.head.appendChild(s);
+  }
+
+  function loadProgTerm2Ch7(){
+    if (document.getElementById('prog-term2-ch7-js')) return;
+    var s = document.createElement('script');
+    s.id = 'prog-term2-ch7-js';
+    s.src = 'prog-term2-ch7.js?v=1';
     document.head.appendChild(s);
   }
 
