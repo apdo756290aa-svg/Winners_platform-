@@ -1210,7 +1210,17 @@
             document.getElementById(`unit-content-${unitNum}`).classList.add('active');
         }
 
+        function ensureProgBankMerged(n) {
+            if (fullProgBank['__merged_' + n]) return;
+            const extra = (window.EXAM_EXTRA && window.EXAM_EXTRA['prog:' + n]) || [];
+            extra.forEach(function (it) {
+                fullProgBank[n].push({ question: it.q, options: it.options, answer: it.answer, explanation: it.explanation });
+            });
+            fullProgBank['__merged_' + n] = true;
+        }
+
         function startProgLessonQuiz(n) {
+            [1, 2, 3, 4].forEach(function (k) { if (fullProgBank[k]) ensureProgBankMerged(k); });
             const boxes = document.querySelectorAll('#unitsCheckboxContainer input[type="checkbox"]');
             boxes.forEach(cb => { cb.checked = (cb.value === String(n)); });
             updateSelectedQCount('prog');
@@ -3197,4 +3207,4 @@
         }
     </script>
 </body>
-    </html>
+            </html>
