@@ -322,6 +322,8 @@
       bank.paid.push({ question: q.question, options: q.options, answer: q.answer, explanation: q.explanation });
     });
   }
-  try { addTo(window.fullProgBank, PROG); } catch (e) {}
-  try { addTo(window.fullFinanceBank, FIN); } catch (e) {}
+  /* fullProgBank / fullFinanceBank are declared with const in index.html, so they are
+     global lexical bindings and not properties of window. Reference them by name. */
+  try { if (typeof fullProgBank !== 'undefined' && fullProgBank) addTo(fullProgBank, PROG); } catch (e) {}
+  try { if (typeof fullFinanceBank !== 'undefined' && fullFinanceBank) addTo(fullFinanceBank, FIN); } catch (e) {}
 })();
