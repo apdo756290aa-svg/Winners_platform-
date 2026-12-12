@@ -128,6 +128,8 @@
       else page.insertBefore(box, page.firstChild);
       var pt = document.getElementById('progressText');
       if (pt) pt.innerText = 'خلصت الاختبار — نتيجتك فوق';
+      var ap = document.getElementById('answeredPercentageText');
+      if (ap) ap.innerText = '';
       try { box.scrollIntoView({ block: 'center' }); } catch (e) {}
     } catch (e) {}
   }
@@ -147,6 +149,79 @@
     window.finishQuiz = wrapped;
   }
 
-  function run(){ loadTheme(); addExtras(); applyOverrides(); buildPanels(); loadProgTerm2(); loadFinance(); loadProfileStats(); patchFinishQuiz(); }
+  /* ===== exam scopes =====
+     fullProgBank keeps internal merge flags (__merged_1 ...) inside the same object, so the
+     programming exam scope list counted them as question banks: "المنهج كله — NaN سؤال" plus
+     bogus "الوحدة __merged_1" cards, and the merged bank threw when a student opened it.
+     This hides the flags and names the scopes properly. */
+  function bankKeys(bank){
+    return Object.keys(bank || {}).filter(function (k) {
+      return k !== 'paid' && k.indexOf('__merged_') !== 0 && Array.isArray(bank[k]);
+    });
+  }
+
+  function patchExamQuestions(){
+    if (typeof window.examQuestions !== 'function' || window.examQuestions.__qaPatched) return;
+    var orig = window.examQuestions;
+    var wrapped = function () {
+      var banks = [];
+      try { if (typeof fullProgBank !== 'undefined') banks.push(fullProgBank); } catch (e) {}
+      try { if (typeof fullFinanceBank !== 'undefined') banks.push(fullFinanceBank); } catch (e) {}
+      var saved = [];
+      banks.forEach(function (b) {
+        Object.keys(b).forEach(function (k) {
+          if (k.indexOf('__merged_') === 0) { saved.push([b, k, b[k]]); delete b[k]; }
+        });
+      });
+      try { return orig.apply(this, arguments); }
+      finally { saved.forEach(function (s) { s[0][s[1]] = s[2]; }); }
+    };
+    wrapped.__qaPatched = true;
+    window.examQuestions = wrapped;
+  }
+
+  function patchExamScopes(){
+    if (typeof window.openExamSubject !== 'function' || window.openExamSubject.__qaPatched) return;
+    var orig = window.openExamSubject;
+    var wrapped = function (subject) {
+      if (subject !== 'prog' && subject !== 'fin') return orig.apply(this, arguments);
+      try {
+        var bank = (subject === 'prog') ? fullProgBank : fullFinanceBank;
+        var name = (subject === 'prog') ? 'البرمجة' : 'الثقافة المالية';
+        var keys = bankKeys(bank);
+        var total = keys.reduce(function (n, k) { return n + bank[k].length; }, 0);
+        var html = window.examScopeCard(subject + ':all', 'المنهج كله', 'كل أسئلة ' + name, total, name + ' — المنهج كله');
+        keys.forEach(function (k) {
+          var label, sub, long, m;
+          if (subject === 'prog') {
+            label = 'الفصل ' + k;
+            sub = 'أسئلة الفصل ' + k;
+            long = name + ' — الفصل ' + k;
+          } else if ((m = /^f(\d+)l(\d+)$/.exec(k))) {
+            var no = (parseInt(m[1], 10) - 1) * 4 + parseInt(m[2], 10);
+            label = 'الدرس ' + no;
+            sub = 'أسئلة الدرس ' + no;
+            long = name + ' — الدرس ' + no;
+          } else {
+            label = 'الوحدة ' + k;
+            sub = 'أسئلة الوحدة ' + k;
+            long = name + ' — الوحدة ' + k;
+          }
+          html += window.examScopeCard(subject + ':unit:' + k, label, sub, bank[k].length, long);
+        });
+        document.getElementById('examsScopeTitle').innerText = name + ' — اختار النطاق';
+        document.getElementById('examsScopeList').innerHTML = html;
+        document.getElementById('examsSubjectStep').style.display = 'none';
+        document.getElementById('examsScopeStep').style.display = 'block';
+        return;
+      } catch (e) {
+        return orig.apply(this, arguments);
+      }
+    };
+    wrapped.__qaPatched = true;
+    window.openExamSubject = wrapped;
+  }
+
+  function run(){ loadTheme(); addExtras(); applyOverrides(); buildPanels(); loadProgTerm2(); loadFinance(); loadProfileStats(); patchFinishQuiz(); patchExamQuestions(); patchExamScopes(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
