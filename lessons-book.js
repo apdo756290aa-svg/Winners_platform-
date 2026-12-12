@@ -243,7 +243,7 @@
         alert('اختبارات التحدي VIP متاحة لحسابات المشتركين فقط. سجّل دخولك الأول.');
         return;
       }
-      dbGet('/vip/' + uid).then(function (ok) {
+      dbGet('/vip/' + uid).catch(function () { return null; }).then(function (ok) {
         if (ok !== true) {
           alert('اختبارات التحدي VIP متاحة لحسابات المشتركين فقط. كلم صاحب المنصة لو حسابك محتاج تفعيل VIP.');
           return;
