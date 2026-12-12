@@ -194,3 +194,18 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent-cyan) !im
 footer, .footer { border-top: 1px solid var(--border-glow) !important; color: var(--text-sub) !important; }
 a { color: var(--accent-cyan); }
 ::selection { background: rgba(194, 163, 107, 0.35); color: #fff; }
+
+/* ---------- menu drawer, modal panel, misc surfaces ---------- */
+#mobileMenuOverlay {
+  background: rgba(10, 18, 32, 0.97) !important;
+  border-left: 1px solid var(--border-glow) !important;
+}
+#mobileMenuOverlay h3, #mobileMenuOverlay .menu-title { color: var(--accent-cyan) !important; }
+.modal-content, .modal-box, .modal-card {
+  background: linear-gradient(160deg, #14203A, #0A1220) !important;
+  border: 1px solid var(--border-glow) !important;
+  border-radius: 18px !important;
+}
+table, th, td { border-color: rgba(194, 163, 107, 0.18) !important; }
+th { color: var(--accent-cyan) !important; }
+hr { border-color: rgba(194, 163, 107, 0.18) !important; }
