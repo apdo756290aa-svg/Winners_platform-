@@ -77,16 +77,7 @@
     if (document.getElementById('prog-term2-js')) return;
     var s = document.createElement('script');
     s.id = 'prog-term2-js';
-    s.src = 'prog-term2.js?v=2';
-    s.onload = function () { loadProgTerm2Ch7(); };
-    document.head.appendChild(s);
-  }
-
-  function loadProgTerm2Ch7(){
-    if (document.getElementById('prog-term2-ch7-js')) return;
-    var s = document.createElement('script');
-    s.id = 'prog-term2-ch7-js';
-    s.src = 'prog-term2-ch7.js?v=1';
+    s.src = 'prog-term2.js?v=3';
     document.head.appendChild(s);
   }
 
@@ -106,6 +97,56 @@
     document.head.appendChild(s);
   }
 
-  function run(){ loadTheme(); addExtras(); applyOverrides(); buildPanels(); loadProgTerm2(); loadFinance(); loadProfileStats(); }
+  /* ===== result banner for the programming / finance quizzes =====
+     finishQuiz() shows the explanations and saves the score, but never tells the student
+     the score. This adds the score line on top of the finished quiz. */
+  function addQuizResultBanner(){
+    try {
+      if (document.getElementById('qaResultBanner')) return;
+      var qs = (typeof activeQuizQuestions !== 'undefined') ? activeQuizQuestions : null;
+      var ans = (typeof studentAnswers !== 'undefined') ? studentAnswers : {};
+      if (!qs || !qs.length) return;
+      var score = 0;
+      qs.forEach(function (q, i) { if (ans[i] === q.shuffledAnswer) score++; });
+      var total = qs.length;
+      var pct = Math.round(score / total * 100);
+      var page = document.getElementById('activeQuizPage');
+      if (!page) return;
+      var box = document.createElement('div');
+      box.id = 'qaResultBanner';
+      box.className = 'glass-card';
+      box.style.cssText = 'margin-bottom: 14px; border-color: rgba(194,163,107,0.55);';
+      box.innerHTML =
+        '<div style="font-size: 1.15rem; font-weight: 700; color: #C2A36B;">نتيجتك: ' + score + ' من ' + total + ' (' + pct + '%)</div>' +
+        '<p style="margin-top: 8px; font-size: 0.9rem; color: #AAB2BF;">اتحفظت في حسابك. راجع التعليل تحت كل سؤال، وتقدر تشوف كل درجاتك من صفحتك الشخصية.</p>' +
+        '<div style="display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap;">' +
+          '<button class="btn-action" style="width: auto; padding: 8px 16px; font-size: 0.88rem;" onclick="switchPage(\'profilePage\')">درجاتي في صفحتي</button>' +
+          '<button class="btn-action btn-secondary" style="width: auto; padding: 8px 16px; font-size: 0.88rem;" onclick="switchPage(pendingQuizType === \'prog\' ? \'quizzesSelectPage\' : \'financeQuizSelectPage\')">رجوع للاختبارات</button>' +
+        '</div>';
+      var anchorEl = document.getElementById('quizQuestionsContainer');
+      if (anchorEl && anchorEl.parentNode === page) page.insertBefore(box, anchorEl);
+      else page.insertBefore(box, page.firstChild);
+      var pt = document.getElementById('progressText');
+      if (pt) pt.innerText = 'خلصت الاختبار — نتيجتك فوق';
+      try { box.scrollIntoView({ block: 'center' }); } catch (e) {}
+    } catch (e) {}
+  }
+
+  function patchFinishQuiz(){
+    if (typeof window.finishQuiz !== 'function' || window.finishQuiz.__qaPatched) return;
+    var orig = window.finishQuiz;
+    var wrapped = function () {
+      var r = orig.apply(this, arguments);
+      try {
+        var btn = document.getElementById('finishQuizBtn');
+        if (btn && getComputedStyle(btn).display === 'none') addQuizResultBanner();
+      } catch (e) {}
+      return r;
+    };
+    wrapped.__qaPatched = true;
+    window.finishQuiz = wrapped;
+  }
+
+  function run(){ loadTheme(); addExtras(); applyOverrides(); buildPanels(); loadProgTerm2(); loadFinance(); loadProfileStats(); patchFinishQuiz(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
