@@ -212,7 +212,10 @@
         var bank = (subject === 'prog') ? fullProgBank : fullFinanceBank;
         var name = (subject === 'prog') ? 'البرمجة' : 'الثقافة المالية';
         var keys = bankKeys(bank);
-        var total = uniqueCount(bank, keys);
+        var countFor = function (key, fallback) {
+          try { return (typeof examQuestions === 'function') ? examQuestions(key).length : fallback; } catch (e) { return fallback; }
+        };
+        var total = countFor(subject + ':all', uniqueCount(bank, keys));
         var html = window.examScopeCard(subject + ':all', 'المنهج كله', 'كل أسئلة ' + name, total, name + ' — المنهج كله');
         keys.forEach(function (k) {
           var label, sub, long, m;
@@ -230,7 +233,7 @@
             sub = 'أسئلة الوحدة ' + k;
             long = name + ' — الوحدة ' + k;
           }
-          html += window.examScopeCard(subject + ':unit:' + k, label, sub, bank[k].length, long);
+          html += window.examScopeCard(subject + ':unit:' + k, label, sub, countFor(subject + ':unit:' + k, bank[k].length), long);
         });
         document.getElementById('examsScopeTitle').innerText = name + ' — اختار النطاق';
         document.getElementById('examsScopeList').innerHTML = html;
