@@ -76,18 +76,47 @@
   var DRIVE_PREVIEW = 'https://drive.google.com/file/d/' + DRIVE_ID + '/preview';
   var DRIVE_VIEW = 'https://drive.google.com/file/d/' + DRIVE_ID + '/view';
 
-  function lessonHtml(l) {
-    return '<details class="eng-lesson" style="margin:12px 0;border:1px solid rgba(255,255,255,0.10);border-radius:12px;padding:10px 12px;background:rgba(255,255,255,0.02);">' +
-      '<summary style="cursor:pointer;color:var(--accent-cyan);font-weight:700;line-height:1.7;">الدرس ' + l.n + ': ' + esc(l.ar) +
-        ' <span style="color:var(--text-sub);font-weight:400;font-size:0.85rem;">— ' + esc(l.title) + '</span></summary>' +
-      '<p style="color:var(--text-sub);font-size:0.85rem;margin:10px 0 8px;line-height:1.8;">الدرس ده من صفحة ' + l.pages[0] + ' إلى ' + l.pages[1] + ' في الكتاب.</p>' +
+  function lessonHtml(l, unitN) {
+    var C = (unitN === 1 && window.ENG_UNIT1 && window.ENG_UNIT1[l.n]) || null;
+    var head = '<summary style="cursor:pointer;color:var(--accent-cyan);font-weight:700;line-height:1.7;">الدرس ' + l.n + ': ' + esc(l.ar) +
+        ' <span style="color:var(--text-sub);font-weight:400;font-size:0.85rem;">— ' + esc(l.title) + '</span></summary>';
+    var drive = '<p style="color:var(--text-sub);font-size:0.85rem;margin:12px 0 8px;line-height:1.8;">الدرس ده من صفحة ' + l.pages[0] + ' إلى ' + l.pages[1] + ' في الكتاب.</p>' +
       '<div class="eng-frame">' +
-        '<iframe src="' + DRIVE_PREVIEW + '" title="' + esc(l.ar) + '" loading="lazy" allow="autoplay" ' +
-        'style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe>' +
+        '<iframe src="' + DRIVE_PREVIEW + '" title="' + esc(l.ar) + '" loading="lazy" allow="autoplay" style="border:0;"></iframe>' +
       '</div>' +
       '<div style="text-align:center;margin:10px 0 4px;">' +
         '<a href="' + DRIVE_VIEW + '" target="_blank" rel="noopener" style="display:inline-block;background:linear-gradient(135deg,#38bdf8,#0ea5e9);color:#06121f;font-weight:700;padding:10px 18px;border-radius:10px;text-decoration:none;font-size:0.9rem;">افتح الدرس في تاب جديد</a>' +
-      '</div>' +
+      '</div>';
+
+    if (!C) {
+      return '<details class="eng-lesson" style="margin:12px 0;border:1px solid rgba(255,255,255,0.10);border-radius:12px;padding:10px 12px;background:rgba(255,255,255,0.02);">' +
+        head + drive + '</details>';
+    }
+
+    var terms = (C.terms || []).map(function (t) {
+      return '<li><strong>' + esc(t[0]) + '</strong> — ' + esc(t[1]) + ': <span style="color:#94a3b8;">' + esc(t[2]) + '</span></li>';
+    }).join('');
+    var details = (C.details || []).map(function (d) {
+      return '<div class="topic-box" style="margin-bottom:12px;"><h4>' + esc(d[0]) + '</h4><p style="line-height:1.9;">' + d[1] + '</p></div>';
+    }).join('');
+
+    var body = '<div style="background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.3);border-radius:14px;padding:14px 16px;margin:12px 0;">' +
+        '<strong style="color:var(--accent-cyan);display:block;margin-bottom:8px;"><i class="fa-solid fa-lightbulb"></i> شرح بسيط</strong>' +
+        '<p style="line-height:1.95;color:#cbd5e1;font-size:0.92rem;margin:0;">' + C.simple + '</p></div>' +
+      '<div class="topic-box" style="margin-bottom:12px;"><h4><i class="fa-solid fa-bookmark"></i> المصطلحات اللي لازم تعرفها</h4>' +
+        '<ul style="line-height:1.95;color:#cbd5e1;font-size:0.88rem;margin:0;padding-right:18px;">' + terms + '</ul></div>' +
+      '<details style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:12px 14px;margin-bottom:12px;">' +
+        '<summary style="cursor:pointer;color:var(--accent-cyan);font-weight:700;">تفاصيل أكتر (الشرح الموسّع)</summary>' +
+        '<div style="margin-top:12px;">' + details + '</div></details>' +
+      '<div style="text-align:center;margin:14px 0;">' +
+        '<button class="btn-action" onclick="startEngLessonQuiz(' + l.n + ')" style="width:auto;padding:10px 18px;">' +
+          '<i class="fa-solid fa-pen-to-square"></i> اختبر نفسك على الدرس</button>' +
+        '<p style="color:var(--text-sub);font-size:0.82rem;margin-top:8px;">' + ((C.questions || []).length) + ' سؤال على الدرس ده، ودرجتك بتتحفظ في حسابك.</p>' +
+      '</div>';
+
+    return '<details class="eng-lesson" open style="margin:12px 0;border:1px solid rgba(255,255,255,0.10);border-radius:12px;padding:10px 12px;background:rgba(255,255,255,0.02);">' +
+      head + body +
+      '<details style="margin-top:6px;"><summary style="cursor:pointer;color:var(--text-sub);font-size:0.85rem;">صفحات الدرس من الكتاب</summary>' + drive + '</details>' +
       '</details>';
   }
   function flatLessons(u) {
@@ -109,6 +138,15 @@
 
   function render() {
     ensureStyle();
+    if (!window.ENG_UNIT1 && !window.__engU1Tried) {
+      window.__engU1Tried = true;
+      var sc = document.createElement('script');
+      sc.src = 'eng-unit1.js';
+      sc.onload = function () { render(); };
+      sc.onerror = function () { render(); };
+      document.head.appendChild(sc);
+      return;
+    }
     var grid = document.getElementById('engUnitsGrid');
     var body = document.getElementById('engUnitsBody');
     if (!grid || !body) return;
@@ -127,7 +165,7 @@
       u.sections.forEach(function (s) {
         html += '<h4 style="color:var(--accent-cyan);margin:14px 0 6px;line-height:1.7;font-size:0.95rem;">' + esc(s.name) +
           ' <span style="color:var(--text-sub);font-weight:400;">(' + esc(s.ar) + ')</span></h4>';
-        s.lessons.forEach(function (l) { html += lessonHtml(l); });
+        s.lessons.forEach(function (l) { html += lessonHtml(l, u.n); });
       });
       html += '</div>';
     });
