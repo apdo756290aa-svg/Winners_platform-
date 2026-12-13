@@ -77,7 +77,8 @@
   var DRIVE_VIEW = 'https://drive.google.com/file/d/' + DRIVE_ID + '/view';
 
   function lessonHtml(l, unitN) {
-    var C = (unitN === 1 && window.ENG_UNIT1 && window.ENG_UNIT1[l.n]) || null;
+    var U = (window.ENG_UNITS || {})[unitN] || null;
+    var C = (U && U[l.n]) || null;
     var head = '<summary style="cursor:pointer;color:var(--accent-cyan);font-weight:700;line-height:1.7;">الدرس ' + l.n + ': ' + esc(l.ar) +
         ' <span style="color:var(--text-sub);font-weight:400;font-size:0.85rem;">— ' + esc(l.title) + '</span></summary>';
     var drive = '<p style="color:var(--text-sub);font-size:0.85rem;margin:12px 0 8px;line-height:1.8;">الدرس ده من صفحة ' + l.pages[0] + ' إلى ' + l.pages[1] + ' في الكتاب.</p>' +
@@ -109,7 +110,7 @@
         '<summary style="cursor:pointer;color:var(--accent-cyan);font-weight:700;">تفاصيل أكتر (الشرح الموسّع)</summary>' +
         '<div style="margin-top:12px;">' + details + '</div></details>' +
       '<div style="text-align:center;margin:14px 0;">' +
-        '<button class="btn-action" onclick="startEngLessonQuiz(' + l.n + ')" style="width:auto;padding:10px 18px;">' +
+        '<button class="btn-action" onclick="startEngLessonQuiz(' + unitN + ',' + l.n + ')" style="width:auto;padding:10px 18px;">' +
           '<i class="fa-solid fa-pen-to-square"></i> اختبر نفسك على الدرس</button>' +
         '<p style="color:var(--text-sub);font-size:0.82rem;margin-top:8px;">' + ((C.questions || []).length) + ' سؤال على الدرس ده، ودرجتك بتتحفظ في حسابك.</p>' +
       '</div>';
@@ -140,13 +141,16 @@
 
   function render() {
     ensureStyle();
-    if (!window.ENG_UNIT1 && !window.__engU1Tried) {
-      window.__engU1Tried = true;
-      var sc = document.createElement('script');
-      sc.src = 'eng-unit1.js';
-      sc.onload = function () { render(); };
-      sc.onerror = function () { render(); };
-      document.head.appendChild(sc);
+    if (!window.__engLoaded && !window.__engTried) {
+      window.__engTried = true;
+      var files = ['eng-unit1.js', 'eng-unit2.js', 'eng-unit3.js', 'eng-unit4.js', 'eng-unit5.js', 'eng-quiz.js'];
+      var left = files.length;
+      files.forEach(function (f) {
+        var sc = document.createElement('script');
+        sc.src = f;
+        sc.onload = sc.onerror = function () { if (--left === 0) { window.__engLoaded = true; render(); } };
+        document.head.appendChild(sc);
+      });
       return;
     }
     var grid = document.getElementById('engUnitsGrid');
