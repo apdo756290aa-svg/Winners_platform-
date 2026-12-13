@@ -200,7 +200,7 @@
       q.shuffledOptions = opts;
       q.shuffledAnswer = opts.findIndex(function (o) { return o.originalIndex === q.answer; });
       html += '<div class="q-card" id="sq-' + qIdx + '">' +
-        '<div style="font-weight: bold; margin-bottom: 12px; font-size: 1.02rem;">س' + (qIdx + 1) + ': ' + q.q + '</div>' +
+        '<div style="font-weight: bold; margin-bottom: 12px; font-size: 1.02rem;">Q' + (qIdx + 1) + '. ' + q.q + '</div>' +
         '<div>' + opts.map(function (o, i) {
           return '<button class="opt-btn" id="sqopt-' + qIdx + '-' + i + '" onclick="studySelect(' + qIdx + ',' + i + ')">' + o.text + '</button>';
         }).join('') + '</div>' +
