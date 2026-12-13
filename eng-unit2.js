@@ -35,7 +35,7 @@
         { q: "According to the speaker, the most important message about screen use is that ........ .", options: ["balance between screen use and offline activities is crucial", "screens are essential so we should not worry", "the goal is to eliminate screen time completely", "only gaming is harmful"], answer: 0, explanation: "الرسالة الأساسية هي التوازن بين الشاشة والأنشطة الحقيقية." },
         { q: "Complete: Making things with your hands, like drawing or building models, is an example of a ........ hobby.", options: ["creative", "crucial", "addictive", "average"], answer: 0, explanation: "creative hobby = هواية إبداعية، وهي من الحلول اللي بيقترحها التقرير." },
         { q: "Choose the correct linking word: ........ screens are useful for studying, spending seven hours a day in front of them is harmful.", options: ["Although", "Because", "So that", "Unless"], answer: 0, explanation: "التناقض بين الفايدة والضرر يحتاج Although." },
-        { q: "Complete the verb pattern: Many teenagers decided ........ a break from their phones.", options: ["to take", "taking", "take", "took"], answer: 0, explanation: "decide + to + inf." },
+        { q: "Complete the verb pattern: Many teenagers decided ........ a break from their phones.", options: ["to take", "taking", "take", "took"], answer: 0, explanation: "الفعل decide بيتبعه to + مصدر." },
       ]
     },
     2: {
@@ -66,8 +66,8 @@
         { q: "Complete: Working together with others to reach a shared goal is called ........ .", options: ["collaboration", "competition", "regulation", "withdrawal"], answer: 0, explanation: "collaboration = تعاون لهدف مشترك." },
         { q: "Research suggests that thirty minutes of creative engagement a day can ........ .", options: ["measurably reduce the stress hormone cortisol", "increase stress hormones", "replace the need for sleep", "improve eyesight"], answer: 0, explanation: "الكتاب بيقول إن 30 دقيقة إبداع بتقلل الكورتيزول بشكل قابل للقياس." },
         { q: "Complete: In art there is no single correct answer, so students learn to ........ failure as part of learning.", options: ["embrace", "reject", "avoid", "interfere"], answer: 0, explanation: "embrace failure = تقبّل الفشل كجزء من التعلم." },
-        { q: "Complete the verb pattern: She is used to ........ every day before school.", options: ["painting", "paint", "to paint", "painted"], answer: 0, explanation: "be used to + V-ing." },
-        { q: "Complete the verb pattern: I look forward to ........ your work.", options: ["seeing", "see", "saw", "be seen"], answer: 0, explanation: "look forward to + V-ing." },
+        { q: "Complete the verb pattern: She is used to ........ every day before school.", options: ["painting", "paint", "to paint", "painted"], answer: 0, explanation: "التعبير be used to بيتبعه V-ing." },
+        { q: "Complete the verb pattern: I look forward to ........ your work.", options: ["seeing", "see", "saw", "be seen"], answer: 0, explanation: "التعبير look forward to بيتبعه V-ing." },
         { q: "Choose the correct linking expression: ........ painting, she also writes poetry in her free time.", options: ["In addition to", "Despite", "Unless", "Because of"], answer: 0, explanation: "In addition to + اسم/ V-ing لإضافة نشاط تاني." },
       ]
     },
@@ -131,7 +131,7 @@
         { q: "How does the narrator tone change during the trip?", options: ["From reluctance and complaint to satisfaction and pride", "From joy to anger", "From fear to boredom", "From confidence to defeat"], answer: 0, explanation: "بيبدأ متضايق ومتردد وينتهي راضي وفخور." },
         { q: "Complete the verb pattern: She stopped ........ a break because she was tired.", options: ["to take", "taking", "take", "took"], answer: 0, explanation: "stop + to + inf = وقف عشان يعمل حاجة تانية." },
         { q: "Complete the verb pattern: He will never forget ........ the Nile at sunset.", options: ["seeing", "to see", "see", "saw"], answer: 0, explanation: "forget + V-ing عن ذكرى حصلت فعلًا." },
-        { q: "Complete the verb pattern: It is no use ........ about the heat.", options: ["complaining", "to complain", "complain", "complained"], answer: 0, explanation: "it is no use + V-ing." },
+        { q: "Complete the verb pattern: It is no use ........ about the heat.", options: ["complaining", "to complain", "complain", "complained"], answer: 0, explanation: "التعبير it is no use بيتبعه V-ing." },
         { q: "Complete: The hardest moment on the road was the turning ........ in his attitude to exercise.", options: ["point", "stroke", "series", "shift"], answer: 0, explanation: "turning point = نقطة التحول." },
       ]
     },
