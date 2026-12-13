@@ -72,12 +72,23 @@
   function pagesHtml(a, b) {
     return '';
   }
+  var DRIVE_ID = '1AjRXTjn0f6qEFM1XekS1IM9NoSCCN-_S';
+  var DRIVE_PREVIEW = 'https://drive.google.com/file/d/' + DRIVE_ID + '/preview';
+  var DRIVE_VIEW = 'https://drive.google.com/file/d/' + DRIVE_ID + '/view';
+
   function lessonHtml(l) {
-    return '<div class="eng-lesson" style="margin:16px 0 24px;">' +
-      '<h4 style="color:var(--accent-cyan);margin-bottom:4px;line-height:1.6;">الدرس ' + l.n + ': ' + esc(l.ar) + '</h4>' +
-      '<div style="color:var(--text-sub);font-size:0.85rem;margin-bottom:6px;line-height:1.7;">' + esc(l.title) + ' — صفحات ' + l.pages[0] + ' إلى ' + l.pages[1] + '</div>' +
-      '<div style="color:var(--text-sub);font-size:0.85rem;line-height:1.8;border:1px dashed rgba(255,255,255,0.14);border-radius:10px;padding:10px 12px;">صفحات الدرس في الكتاب: ' + l.pages[0] + ' – ' + l.pages[1] + '</div>' +
-      pagesHtml(l.pages[0], l.pages[1]) + '</div>';
+    return '<details class="eng-lesson" style="margin:12px 0;border:1px solid rgba(255,255,255,0.10);border-radius:12px;padding:10px 12px;background:rgba(255,255,255,0.02);">' +
+      '<summary style="cursor:pointer;color:var(--accent-cyan);font-weight:700;line-height:1.7;">الدرس ' + l.n + ': ' + esc(l.ar) +
+        ' <span style="color:var(--text-sub);font-weight:400;font-size:0.85rem;">— ' + esc(l.title) + '</span></summary>' +
+      '<p style="color:var(--text-sub);font-size:0.85rem;margin:10px 0 8px;line-height:1.8;">الدرس ده من صفحة ' + l.pages[0] + ' إلى ' + l.pages[1] + ' في الكتاب.</p>' +
+      '<div class="eng-frame">' +
+        '<iframe src="' + DRIVE_PREVIEW + '" title="' + esc(l.ar) + '" loading="lazy" allow="autoplay" ' +
+        'style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe>' +
+      '</div>' +
+      '<div style="text-align:center;margin:10px 0 4px;">' +
+        '<a href="' + DRIVE_VIEW + '" target="_blank" rel="noopener" style="display:inline-block;background:linear-gradient(135deg,#38bdf8,#0ea5e9);color:#06121f;font-weight:700;padding:10px 18px;border-radius:10px;text-decoration:none;font-size:0.9rem;">افتح الدرس في تاب جديد</a>' +
+      '</div>' +
+      '</details>';
   }
   function flatLessons(u) {
     var out = [];
@@ -85,7 +96,19 @@
     return out;
   }
 
+  function ensureStyle() {
+    if (document.getElementById('engStyle')) return;
+    var st = document.createElement('style');
+    st.id = 'engStyle';
+    st.textContent = '#englishPage .glass-card{padding:16px 14px;}' +
+      '#englishPage .eng-lesson{width:100%;box-sizing:border-box;}' +
+      '#englishPage .eng-frame{position:relative;padding-top:125%;border-radius:10px;overflow:hidden;background:#0b1220;border:1px solid rgba(255,255,255,0.08);}' +
+      '#englishPage .eng-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}';
+    document.head.appendChild(st);
+  }
+
   function render() {
+    ensureStyle();
     var grid = document.getElementById('engUnitsGrid');
     var body = document.getElementById('engUnitsBody');
     if (!grid || !body) return;
@@ -102,10 +125,9 @@
         '<h3 style="color:var(--accent-cyan);margin-bottom:6px;line-height:1.6;">الوحدة ' + u.n + ': ' + esc(u.ar) + '</h3>' +
         '<p style="color:var(--text-sub);font-size:0.9rem;margin-bottom:12px;">' + esc(u.title) + ' — صفحات ' + u.pages[0] + ' إلى ' + u.pages[1] + '</p>';
       u.sections.forEach(function (s) {
-        html += '<div class="topic-box" style="margin-bottom:16px;">' +
-          '<h4 style="line-height:1.7;">' + esc(s.name) + ' <span style="color:var(--text-sub);font-weight:400;">(' + esc(s.ar) + ')</span></h4>';
+        html += '<h4 style="color:var(--accent-cyan);margin:14px 0 6px;line-height:1.7;font-size:0.95rem;">' + esc(s.name) +
+          ' <span style="color:var(--text-sub);font-weight:400;">(' + esc(s.ar) + ')</span></h4>';
         s.lessons.forEach(function (l) { html += lessonHtml(l); });
-        html += '</div>';
       });
       html += '</div>';
     });
