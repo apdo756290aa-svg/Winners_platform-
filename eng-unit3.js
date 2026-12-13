@@ -60,7 +60,7 @@
         { q: "Complete: Labels in three languages make the displays ........ to visitors from different countries.", options: ["accessible", "massive", "chronological", "fragile"], answer: 0, explanation: "accessible = سهل الوصول والفهم للناس." },
         { q: "How does the writer show that the GEM is more than a place for displaying artifacts?", options: ["It organizes objects to tell a story, with context, order and explanation", "It is bigger than other museums", "It sells more tickets", "It only shows gold objects"], answer: 0, explanation: "فكرة الدرس إن المتحف بيروي حكاية بالتنظيم والترتيب والشرح." },
         { q: "Complete: Objects made or used by humans in the past are called ........ .", options: ["artifacts", "dynasties", "curators", "sphinxes"], answer: 0, explanation: "artifact = قطعة أثرية من صنع الإنسان." },
-        { q: "Complete: The museum, ........ opened its doors in 2025, is the largest in the world.", options: ["which", "who", "whose", "where"], answer: 0, explanation: "جملة وصفية غير محددة لغير العاقل، فنستخدم which." },
+        { q: "Complete: The museum, ........ was built near the Pyramids, is the largest in the world.", options: ["which", "who", "whose", "where"], answer: 0, explanation: "جملة وصفية غير محددة لغير العاقل، فنستخدم which." },
         { q: "Complete: ........ being the largest museum in the world, it is easy to move around inside.", options: ["Despite", "Although", "Because", "Unless"], answer: 0, explanation: "despite + V-ing/اسم." },
         { q: "Complete: A ........ guide can explain the exhibits in Arabic, English and French.", options: ["multilingual", "chronological", "massive", "abstract"], answer: 0, explanation: "multilingual = متعدد اللغات." },
       ]
