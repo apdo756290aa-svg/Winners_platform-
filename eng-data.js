@@ -132,7 +132,9 @@
     st.textContent = '#englishPage .glass-card{padding:16px 14px;}' +
       '#englishPage .eng-lesson{width:100%;box-sizing:border-box;}' +
       '#englishPage .eng-frame{position:relative;padding-top:125%;border-radius:10px;overflow:hidden;background:#0b1220;border:1px solid rgba(255,255,255,0.08);}' +
-      '#englishPage .eng-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}';
+      '#englishPage .eng-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}' +
+      '#englishPage .eng-lesson p,#englishPage .eng-lesson li{text-align:right;}' +
+      '#englishPage .eng-lesson summary{text-align:right;}';
     document.head.appendChild(st);
   }
 
