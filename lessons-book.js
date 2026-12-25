@@ -89,6 +89,14 @@
     document.head.appendChild(s);
   }
 
+  function loadQureoJs(){
+    if (document.getElementById('qureo-js-js')) return;
+    var s = document.createElement('script');
+    s.id = 'qureo-js-js';
+    s.src = 'qureo-js.js?v=1';
+    document.head.appendChild(s);
+  }
+
   function loadFinance(){
     if (document.getElementById('finance-book-js')) return;
     var s = document.createElement('script');
@@ -353,6 +361,6 @@
     window.openExamSubject = wrapped;
   }
 
-  function run(){ loadTheme(); addExtras(); applyOverrides(); buildPanels(); loadProgTerm2(); loadQureo(); loadFinance(); loadFinanceUnit4(); loadFinanceUnit5(); loadFinanceUnit6(); loadProfileStats(); patchFinishQuiz(); patchExamQuestions(); patchExamScopes(); patchPaidGate(); }
+  function run(){ loadTheme(); addExtras(); applyOverrides(); buildPanels(); loadProgTerm2(); loadQureo(); loadQureoJs(); loadFinance(); loadFinanceUnit4(); loadFinanceUnit5(); loadFinanceUnit6(); loadProfileStats(); patchFinishQuiz(); patchExamQuestions(); patchExamScopes(); patchPaidGate(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
